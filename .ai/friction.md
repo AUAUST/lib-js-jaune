@@ -37,3 +37,6 @@
 - engrenage gate: ran bare `engrenage` then `npx` — not on PATH, npx rejected by devEngines; used `pnpm exec`
 - engrenage barrels: looked up which roles a domain entry re-exports — no doc; read planBarrels/listRootReexports in dist (collected+public+!subpath)
 - npm pkg set: tried to add a package.json script — devEngines rejects npm (EBADDEVENGINES); edited package.json directly
+- engrenage debt: ran bare `engrenage debt --json` — not on PATH; used `./node_modules/.bin/engrenage`
+- gh issue view: used `--repo AUAUST/jaune` — GraphQL found no such repository; ran without `--repo` in the checkout
+- grep (ugrep): `grep -rn "a\|b"` alternation — `\|` matched literally; used `grep -rnE`

@@ -22,3 +22,7 @@ Deferred questions, bugs, tasks and improvements.
 ## Open categories
 
 - [engrenage](engrenage.md): `@auaust/engrenage` tooling Jaune builds and structures with.
+- [computations](computations.md): color computations: composite, metrics, transformations, mix helpers.
+- [parse](parse.md): input parsing and `ColorInput` narrowing.
+- [space](space.md): the `ColorSpace` port and its factories.
+- [spaces](spaces.md): concrete space adapters: rgb family transfer functions.
