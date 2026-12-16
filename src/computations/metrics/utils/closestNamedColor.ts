@@ -1,12 +1,12 @@
 import { hypot } from "@auaust/toolkit/math";
 
 import { namedColors } from "#formats/named/constants";
-import { parseNamedColor } from "#formats/named/utils/parseNamedColor";
-import { convertCoords } from "#space/utils/convertCoords";
-import { oklab } from "#spaces/oklab/adapters/oklab";
-import { deltaEOK } from "#spaces/oklab/utils/deltaEOK";
-import type { Color } from "#color/types/Color";
-import type { NamedColor } from "#formats/named/types/NamedColor";
+import { parseNamedColor } from "#formats/named/utils/parseNamedColor.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { oklab } from "#spaces/oklab/adapters/oklab.ts";
+import { deltaEOK } from "#spaces/oklab/utils/deltaEOK.ts";
+import type { Color } from "#color/types";
+import type { NamedColor } from "#formats/named/types";
 
 const target: [number, number, number] = [0, 0, 0];
 const candidate: [number, number, number] = [0, 0, 0];

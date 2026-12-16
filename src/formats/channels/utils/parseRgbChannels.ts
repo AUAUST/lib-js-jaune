@@ -1,6 +1,6 @@
-import { isRgbChannels } from "#formats/channels/utils/isRgbChannels";
-import { parseRgbTuple } from "#formats/channels/utils/parseRgbTuple";
-import type { Color } from "#color/types/Color";
+import { isRgbChannels } from "#formats/channels/utils/isRgbChannels.ts";
+import { parseRgbTuple } from "#formats/channels/utils/parseRgbTuple.ts";
+import type { Color } from "#color/types";
 
 /**
  * The `srgb` color of channels, clamped to 0–255 and alpha to 0–1, or `undefined`

@@ -1,12 +1,8 @@
+import { cache } from "@auaust/toolkit/function";
 import { freeze } from "@auaust/toolkit/object";
 
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { Coords } from "#space/types/Coords";
-
-const paths = new WeakMap<
-  ColorSpace,
-  WeakMap<ColorSpace, readonly ColorSpace[]>
->();
+import type { ColorSpace } from "#space/ports";
+import type { Coords } from "#space/types";
 
 function ancestry(space: ColorSpace): ColorSpace[] {
   const chain: ColorSpace[] = [];
@@ -22,20 +18,7 @@ function ancestry(space: ColorSpace): ColorSpace[] {
   return chain;
 }
 
-function resolvePath(from: ColorSpace, to: ColorSpace): readonly ColorSpace[] {
-  let cached = paths.get(from);
-
-  if (!cached) {
-    cached = new WeakMap();
-    paths.set(from, cached);
-  }
-
-  const known = cached.get(to);
-
-  if (known) {
-    return known;
-  }
-
+function findPath(from: ColorSpace, to: ColorSpace): readonly ColorSpace[] {
   const fromChain = ancestry(from);
   const toChain = ancestry(to);
   const toCommon = toChain.findIndex((space) => fromChain.includes(space));
@@ -48,21 +31,23 @@ function resolvePath(from: ColorSpace, to: ColorSpace): readonly ColorSpace[] {
 
   const fromCommon = fromChain.indexOf(toChain[toCommon]);
 
-  const path = freeze([
+  return freeze([
     ...fromChain.slice(0, fromCommon + 1),
-    ...toChain.slice(0, toCommon).reverse(),
+    ...toChain.slice(0, toCommon).toReversed(),
   ]);
-
-  cached.set(to, path);
-
-  return path;
 }
 
+const pathsFrom = cache((from: ColorSpace) => {
+  return cache((to: ColorSpace) => findPath(from, to));
+});
+
 /**
- * Converts `coords` from the `from` space into the `to` space, written to `out`,
- * and returns `out`. Walks up to the closest common ancestor, then down. `out`
- * may be `coords`. Spaces compare by identity; allocates nothing once the pair's
- * path is cached. Throws a `TypeError` when the spaces share no root.
+ * Converts `coords` from the `from` space into the `to` space, written to
+ * `out`, and returns `out`. Walks up to the closest common ancestor, then down.
+ * `out` may be `coords`. Spaces compare by identity; allocates nothing once the
+ * pair's path is cached.
+ *
+ * @throws {TypeError} when the spaces share no root.
  */
 export function convertCoords(
   from: ColorSpace,
@@ -70,7 +55,7 @@ export function convertCoords(
   coords: Coords,
   out: [number, number, number],
 ): [number, number, number] {
-  const path = resolvePath(from, to);
+  const path = pathsFrom(from)(to);
 
   out[0] = coords[0];
   out[1] = coords[1];

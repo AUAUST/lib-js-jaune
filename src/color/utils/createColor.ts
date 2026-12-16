@@ -3,13 +3,14 @@ import { clamp } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
 import { defaultAlpha } from "#color/constants";
-import type { Color } from "#color/types/Color";
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { Coords } from "#space/types/Coords";
+import type { Color } from "#color/types";
+import type { ColorSpace } from "#space/ports";
+import type { Coords } from "#space/types";
 
 /**
  * Creates a frozen color from a copy of `coords`, clamping `alpha` to [0, 1].
- * Throws a `RangeError` on a non-finite coordinate or alpha.
+ *
+ * @throws {RangeError} when a coordinate or `alpha` is not finite.
  */
 export function createColor(
   space: ColorSpace,

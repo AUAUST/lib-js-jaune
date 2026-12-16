@@ -1,7 +1,7 @@
 import { rgbChannelMax } from "#formats/channels/constants";
-import { parseRgbTuple } from "#formats/channels/utils/parseRgbTuple";
-import { isHex } from "#formats/hex/utils/isHex";
-import type { Color } from "#color/types/Color";
+import { parseRgbTuple } from "#formats/channels/utils/parseRgbTuple.ts";
+import { isHex } from "#formats/hex/utils/isHex.ts";
+import type { Color } from "#color/types";
 
 /**
  * The `srgb` color of a HEX string, or `undefined` when `value` is not one.

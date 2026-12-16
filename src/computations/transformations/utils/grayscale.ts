@@ -1,8 +1,8 @@
-import { createColor } from "#color/utils/createColor";
-import { luminance } from "#computations/metrics/utils/luminance";
-import { convertCoords } from "#space/utils/convertCoords";
-import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear";
-import type { Color } from "#color/types/Color";
+import { createColor } from "#color/utils/createColor.ts";
+import { luminance } from "#computations/metrics/utils/luminance.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear.ts";
+import type { Color } from "#color/types";
 
 /**
  * The sRGB gray of the same luminance as `color`, in the space of `color`

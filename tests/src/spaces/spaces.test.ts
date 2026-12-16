@@ -4,7 +4,7 @@ import { srgb } from "@auaust/jaune/rgb";
 import { convertCoords } from "@auaust/jaune/space";
 import { xyzD50, xyzD65 } from "@auaust/jaune/xyz";
 
-import { expectCoordsClose } from "#tests/src/space/utils/expectCoordsClose";
+import { expectCoordsClose } from "#tests/helpers/expectCoordsClose.ts";
 
 const d50White = [0.96429_56764_29567_7, 1, 0.82510_46025_10460_2] as const;
 

@@ -2,9 +2,9 @@ import { getOrSet } from "@auaust/toolkit/maplike";
 import { freeze } from "@auaust/toolkit/object";
 
 import { namedColors } from "#formats/named/constants";
-import { isNamedColor } from "#formats/named/utils/isNamedColor";
-import { namedColorToHex } from "#formats/named/utils/namedColorToHex";
-import type { NamedColor } from "#formats/named/types/NamedColor";
+import { isNamedColor } from "#formats/named/utils/isNamedColor.ts";
+import { namedColorToHex } from "#formats/named/utils/namedColorToHex.ts";
+import type { NamedColor } from "#formats/named/types";
 
 const namedColorsAliasesCache = new Map<NamedColor, readonly NamedColor[]>();
 

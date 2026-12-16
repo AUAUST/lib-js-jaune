@@ -1,5 +1,5 @@
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { Coords } from "#space/types/Coords";
+import type { ColorSpace } from "#space/ports";
+import type { Coords } from "#space/types";
 
 /**
  * A compact representation producers emit colors as, without allocating

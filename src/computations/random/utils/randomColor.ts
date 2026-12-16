@@ -1,6 +1,6 @@
-import { randomColors } from "#computations/random/utils/randomColors";
-import type { Color } from "#color/types/Color";
-import type { RandomColorOptions } from "#computations/random/types/RandomColorOptions";
+import { randomColors } from "#computations/random/utils/randomColors.ts";
+import type { Color } from "#color/types";
+import type { RandomColorOptions } from "#computations/random/types";
 
 /**
  * A random color record in `space`, `srgb` by default: each coordinate drawn

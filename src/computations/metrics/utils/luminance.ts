@@ -1,7 +1,7 @@
-import { composite } from "#computations/composite/utils/composite";
-import { convertCoords } from "#space/utils/convertCoords";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
-import type { Color } from "#color/types/Color";
+import { composite } from "#computations/composite/utils/composite.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
+import type { Color } from "#color/types";
 
 const scratch: [number, number, number] = [0, 0, 0];
 

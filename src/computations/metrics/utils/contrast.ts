@@ -1,9 +1,9 @@
 import { minMax } from "@auaust/toolkit/math";
 
 import { contrastFlare } from "#computations/metrics/constants";
-import { flattenOnBackdrop } from "#computations/metrics/utils/flattenOnBackdrop";
-import { luminance } from "#computations/metrics/utils/luminance";
-import type { Color } from "#color/types/Color";
+import { flattenOnBackdrop } from "#computations/metrics/utils/flattenOnBackdrop.ts";
+import { luminance } from "#computations/metrics/utils/luminance.ts";
+import type { Color } from "#color/types";
 
 /**
  * The WCAG 2 contrast ratio between two colors, from 1 to 21, after `background`

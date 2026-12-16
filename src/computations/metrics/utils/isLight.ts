@@ -1,6 +1,6 @@
 import { lightnessThreshold } from "#computations/metrics/constants";
-import { lightness } from "#computations/metrics/utils/lightness";
-import type { Color } from "#color/types/Color";
+import { lightness } from "#computations/metrics/utils/lightness.ts";
+import type { Color } from "#color/types";
 
 /**
  * Whether the lightness of `color` is above `threshold`. Composites `color` over

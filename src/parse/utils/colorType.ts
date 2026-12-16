@@ -1,13 +1,13 @@
 import { isString } from "@auaust/toolkit/guard";
 
-import { isColor } from "#color/utils/isColor";
-import { isRgbChannels } from "#formats/channels/utils/isRgbChannels";
-import { isRgbTuple } from "#formats/channels/utils/isRgbTuple";
-import { normalizeCss } from "#formats/css/utils/normalizeCss";
-import { parseCss } from "#formats/css/utils/parseCss";
-import { isHex } from "#formats/hex/utils/isHex";
-import { isNamedColor } from "#formats/named/utils/isNamedColor";
-import type { ColorInputType } from "#parse/types/ColorInputType";
+import { isColor } from "#color/utils/isColor.ts";
+import { isRgbChannels } from "#formats/channels/utils/isRgbChannels.ts";
+import { isRgbTuple } from "#formats/channels/utils/isRgbTuple.ts";
+import { normalizeCss } from "#formats/css/utils/normalizeCss.ts";
+import { parseCss } from "#formats/css/utils/parseCss.ts";
+import { isHex } from "#formats/hex/utils/isHex.ts";
+import { isNamedColor } from "#formats/named/utils/isNamedColor.ts";
+import type { ColorInputType } from "#parse/types";
 
 /**
  * The kind of color input `value` is, or `undefined` when `parseColor` does not

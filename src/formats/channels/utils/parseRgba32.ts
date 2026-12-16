@@ -1,9 +1,9 @@
 import { isSafeInteger } from "@auaust/toolkit/guard";
 
-import { createColor } from "#color/utils/createColor";
+import { createColor } from "#color/utils/createColor.ts";
 import { rgbChannelMax } from "#formats/channels/constants";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
 
 const rgba32Max = 0xff_ff_ff_ff;
 

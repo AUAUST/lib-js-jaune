@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit/guard";
 
-import type { Hex } from "#formats/hex/types/Hex";
+import type { Hex } from "#formats/hex/types";
 
 const hexColor = /^#(?:[\dA-Fa-f]{3,4}|[\dA-Fa-f]{6}|[\dA-Fa-f]{8})$/;
 

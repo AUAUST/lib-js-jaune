@@ -1,6 +1,6 @@
 import { isArray, isFinite } from "@auaust/toolkit/guard";
 
-import type { RgbTuple } from "#formats/channels/types/RgbTuple";
+import type { RgbTuple } from "#formats/channels/types";
 
 /**
  * Whether `value` is an array of three or four finite numbers; ranges

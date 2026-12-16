@@ -1,9 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { createColor } from "#color/utils/createColor";
-import { composite } from "#computations/composite/utils/composite";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
+import { createColor } from "#color/utils/createColor.ts";
+import { composite } from "#computations/composite/utils/composite.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
 
 const contrastBackdrop = createColor(srgb, [1, 1, 1], 1);
 

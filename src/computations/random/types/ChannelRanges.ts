@@ -1,4 +1,4 @@
-import type { ChannelRange } from "#computations/random/types/ChannelRange";
+import type { ChannelRange } from "#computations/random/types/ChannelRange.ts";
 
 /**
  * A range per coordinate, in channel order; a missing one draws from the

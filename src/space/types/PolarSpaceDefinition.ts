@@ -1,4 +1,4 @@
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * The input of `createPolarSpace`: the polar form of a Lab-like `base` whose

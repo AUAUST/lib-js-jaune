@@ -1,8 +1,7 @@
-import type { Color } from "#color/types/Color";
-import type { RgbChannels } from "#formats/channels/types/RgbChannels";
-import type { RgbTuple } from "#formats/channels/types/RgbTuple";
-import type { Hex } from "#formats/hex/types/Hex";
-import type { NamedColor } from "#formats/named/types/NamedColor";
+import type { Color } from "#color/types";
+import type { RgbChannels, RgbTuple } from "#formats/channels/types";
+import type { Hex } from "#formats/hex/types";
+import type { NamedColor } from "#formats/named/types";
 
 /**
  * Each kind of input `parseColor` accepts, with its shape.

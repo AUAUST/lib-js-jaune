@@ -1,16 +1,18 @@
-import { convert } from "#color/utils/convert";
-import { createColor } from "#color/utils/createColor";
+import { convert } from "#color/utils/convert.ts";
+import { createColor } from "#color/utils/createColor.ts";
 import { blendMode } from "#computations/composite/constants";
-import { blendCoords } from "#computations/composite/utils/blendCoords";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
-import type { CompositeOptions } from "#computations/composite/types/CompositeOptions";
+import { blendCoords } from "#computations/composite/utils/blendCoords.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
+import type { CompositeOptions } from "#computations/composite/types";
 
 /**
  * `source` blended with `backdrop` by `blend`, then composited source-over
  * it, following Compositing and Blending Level 1, in the RGB `space`, `srgb`
- * by default. Returns a record in `space`; a fully transparent result has
- * coordinates 0. Throws a `TypeError` when `space` is not an RGB space.
+ * by default. Returns a record in `space`; a fully transparent result
+ * has coordinates 0.
+ *
+ * @throws {TypeError} when `space` is not an RGB space.
  */
 export function composite(
   source: Color,

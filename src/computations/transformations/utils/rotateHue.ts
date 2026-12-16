@@ -1,8 +1,8 @@
-import { createColor } from "#color/utils/createColor";
-import { convertCoords } from "#space/utils/convertCoords";
-import { normalizeHue } from "#space/utils/normalizeHue";
-import { hsl } from "#spaces/hsl/adapters/hsl";
-import type { Color } from "#color/types/Color";
+import { createColor } from "#color/utils/createColor.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { normalizeHue } from "#space/utils/normalizeHue.ts";
+import { hsl } from "#spaces/hsl/adapters/hsl.ts";
+import type { Color } from "#color/types";
 
 /**
  * `color` with its HSL hue rotated by `degrees`, negative degrees rotating

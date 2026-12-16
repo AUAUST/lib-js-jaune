@@ -1,7 +1,7 @@
 import { isNumber } from "@auaust/toolkit/guard";
 import { randomFloat } from "@auaust/toolkit/random";
 
-import type { ChannelRange } from "#computations/random/types/ChannelRange";
+import type { ChannelRange } from "#computations/random/types";
 
 /**
  * The fixed value, or a random float within the inclusive bounds.

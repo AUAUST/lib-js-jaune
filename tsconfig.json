@@ -3,13 +3,13 @@
   "files": [],
   "references": [
     {
-      "path": "./tsconfig.src.json"
+      "path": "./src/tsconfig.json"
     },
     {
-      "path": "./tsconfig.tests.json"
+      "path": "./tests/tsconfig.json"
     },
     {
-      "path": "./tsconfig.scripts.json"
+      "path": "./tooling/tsconfig.json"
     }
   ],
   "compilerOptions": {
@@ -35,6 +35,8 @@
       "@auaust/jaune/oklab": ["./src/spaces/oklab/entry.ts"],
       "@auaust/jaune/rgb": ["./src/spaces/rgb/entry.ts"],
       "@auaust/jaune/xyz": ["./src/spaces/xyz/entry.ts"]
-    }
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   }
 }

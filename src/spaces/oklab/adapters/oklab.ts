@@ -1,14 +1,14 @@
 import { cbrt } from "@auaust/toolkit/math";
 
-import { createSpace } from "#space/utils/createSpace";
-import { multiplyMatrix } from "#space/utils/multiplyMatrix";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { multiplyMatrix } from "#space/utils/multiplyMatrix.ts";
 import {
   lmsToOklab,
   lmsToXyzD65,
   oklabToLms,
   xyzD65ToLms,
 } from "#spaces/oklab/constants";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
 
 /**
  * OKLab, the perceptually uniform Lab space; unbounded.

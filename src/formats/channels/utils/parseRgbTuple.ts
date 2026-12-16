@@ -1,10 +1,10 @@
 import { clamp } from "@auaust/toolkit/math";
 
-import { createColor } from "#color/utils/createColor";
+import { createColor } from "#color/utils/createColor.ts";
 import { rgbChannelMax } from "#formats/channels/constants";
-import { isRgbTuple } from "#formats/channels/utils/isRgbTuple";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
+import { isRgbTuple } from "#formats/channels/utils/isRgbTuple.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
 
 function toCoord(channel: number): number {
   return clamp(channel, 0, rgbChannelMax) / rgbChannelMax;

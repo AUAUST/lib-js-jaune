@@ -1,14 +1,14 @@
 import { clamp } from "@auaust/toolkit/math";
 
-import { createColor } from "#color/utils/createColor";
+import { createColor } from "#color/utils/createColor.ts";
 import { adjustmentAmount } from "#computations/transformations/constants";
-import { convertCoords } from "#space/utils/convertCoords";
-import { oklch } from "#spaces/oklab/adapters/oklch";
-import type { Color } from "#color/types/Color";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { oklch } from "#spaces/oklab/adapters/oklch.ts";
+import type { Color } from "#color/types";
 
 /**
- * `color` with its OKLCH lightness raised by `amount`, clamped to [0, 1], in the
- * space of `color` and with its alpha.
+ * `color` with its OKLCH lightness increased by `amount`, clamped to [0, 1], in
+ * the space of `color` and with its alpha.
  */
 export function lighten(
   color: Color,

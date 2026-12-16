@@ -4,7 +4,7 @@ import { lab, lch } from "@auaust/jaune/lab";
 import { srgb } from "@auaust/jaune/rgb";
 import { convertCoords } from "@auaust/jaune/space";
 
-import { expectCoordsClose } from "#tests/src/space/utils/expectCoordsClose";
+import { expectCoordsClose } from "#tests/helpers/expectCoordsClose.ts";
 
 describe("lab and lch", () => {
   test("convert sRGB white and red to lab", () => {

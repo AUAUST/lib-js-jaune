@@ -1,17 +1,17 @@
 import { clamp } from "@auaust/toolkit/math";
 
-import { createColor } from "#color/utils/createColor";
+import { createColor } from "#color/utils/createColor.ts";
 import { rgbChannelMax } from "#formats/channels/constants";
-import { cssSpace } from "#formats/css/utils/cssSpace";
-import { normalizeCss } from "#formats/css/utils/normalizeCss";
-import { parseHex } from "#formats/hex/utils/parseHex";
-import { parseNamedColor } from "#formats/named/utils/parseNamedColor";
-import { hsl } from "#spaces/hsl/adapters/hsl";
-import { hwb } from "#spaces/hsl/adapters/hwb";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { ColorChannel } from "#space/types/ColorChannel";
+import { cssSpace } from "#formats/css/utils/cssSpace.ts";
+import { normalizeCss } from "#formats/css/utils/normalizeCss.ts";
+import { parseHex } from "#formats/hex/utils/parseHex.ts";
+import { parseNamedColor } from "#formats/named/utils/parseNamedColor.ts";
+import { hsl } from "#spaces/hsl/adapters/hsl.ts";
+import { hwb } from "#spaces/hsl/adapters/hwb.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
+import type { ColorSpace } from "#space/ports";
+import type { ColorChannel } from "#space/types";
 
 interface CssFunction {
   space: ColorSpace;

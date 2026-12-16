@@ -1,5 +1,5 @@
-import type { ColorEncoding } from "#color/ports/ColorEncoding";
-import type { GradientOptions } from "#computations/mix/types/GradientOptions";
+import type { ColorEncoding } from "#color/ports";
+import type { GradientOptions } from "#computations/mix/types/GradientOptions.ts";
 
 /**
  * How `gradient` samples and encodes its colors.

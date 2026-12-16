@@ -1,4 +1,4 @@
-import { createMatrix } from "#space/utils/createMatrix";
+import { createMatrix } from "#space/utils/createMatrix.ts";
 
 /**
  * Bradford chromatic adaptation from the D65 white point to D50, per CSS Color 4.

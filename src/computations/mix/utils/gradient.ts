@@ -1,11 +1,13 @@
-import { colorEncoding } from "#color/utils/colorEncoding";
-import { createGradient } from "#computations/mix/utils/createGradient";
-import { convertCoords } from "#space/utils/convertCoords";
-import type { ColorEncoding } from "#color/ports/ColorEncoding";
-import type { Color } from "#color/types/Color";
-import type { Gradient } from "#computations/mix/types/Gradient";
-import type { GradientColorsOptions } from "#computations/mix/types/GradientColorsOptions";
-import type { GradientStop } from "#computations/mix/types/GradientStop";
+import { colorEncoding } from "#color/utils/colorEncoding.ts";
+import { createGradient } from "#computations/mix/utils/createGradient.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import type { ColorEncoding } from "#color/ports";
+import type { Color } from "#color/types";
+import type {
+  Gradient,
+  GradientColorsOptions,
+  GradientStop,
+} from "#computations/mix/types";
 
 function* sampleColors<T>(
   sampler: Gradient,
@@ -29,7 +31,8 @@ function* sampleColors<T>(
  * Yields `count` colors of the gradient through `stops`, from the first stop to
  * the last, in `encoding`, records in `space` by default. Samples and converts
  * through two reused tuples, so a compact encoding allocates nothing per color.
- * Throws a `RangeError` when `count` is below 2, or as `createGradient` does.
+ *
+ * @throws {RangeError} when `count` is below 2, or as `createGradient` does.
  */
 export function gradient<T>(
   stops: readonly GradientStop[],

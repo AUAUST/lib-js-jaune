@@ -1,4 +1,4 @@
-import { createMatrix } from "#space/utils/createMatrix";
+import { createMatrix } from "#space/utils/createMatrix.ts";
 
 /**
  * CIE XYZ D65 to OKLab LMS cone responses, per CSS Color 4.

@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { ColorChannel } from "#space/types/ColorChannel";
+import type { ColorChannel } from "#space/types";
 
 /**
  * The hue channel shared by every cylindrical space: an angle in degrees.

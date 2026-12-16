@@ -1,5 +1,5 @@
-import { createColor } from "#color/utils/createColor";
-import type { Color } from "#color/types/Color";
+import { createColor } from "#color/utils/createColor.ts";
+import type { Color } from "#color/types";
 
 /**
  * The same space and coordinates with `alpha`, clamped to [0, 1].

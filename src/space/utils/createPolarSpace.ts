@@ -8,10 +8,10 @@ import {
 } from "@auaust/toolkit/math";
 
 import { hueChannel } from "#space/constants";
-import { createSpace } from "#space/utils/createSpace";
-import { normalizeHue } from "#space/utils/normalizeHue";
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { PolarSpaceDefinition } from "#space/types/PolarSpaceDefinition";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { normalizeHue } from "#space/utils/normalizeHue.ts";
+import type { ColorSpace } from "#space/ports";
+import type { PolarSpaceDefinition } from "#space/types";
 
 /**
  * Creates the lightness, chroma and hue form of a Lab-like space. Lightness keeps

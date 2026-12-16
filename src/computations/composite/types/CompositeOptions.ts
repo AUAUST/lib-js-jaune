@@ -1,5 +1,5 @@
-import type { BlendMode } from "#computations/composite/types/BlendMode";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import type { BlendMode } from "#computations/composite/types/BlendMode.ts";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * How `composite` paints a source over a backdrop.

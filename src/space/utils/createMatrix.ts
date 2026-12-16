@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Matrix3 } from "#space/types/Matrix3";
+import type { Matrix3 } from "#space/types";
 
 type Row = Matrix3[number];
 

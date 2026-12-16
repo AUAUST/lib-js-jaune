@@ -1,4 +1,4 @@
-import { createMatrix } from "#space/utils/createMatrix";
+import { createMatrix } from "#space/utils/createMatrix.ts";
 
 /**
  * Linear sRGB to CIE XYZ D65, per CSS Color 4.

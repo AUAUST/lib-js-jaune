@@ -1,6 +1,6 @@
-import { createSpace } from "#space/utils/createSpace";
-import { multiplyMatrix } from "#space/utils/multiplyMatrix";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { multiplyMatrix } from "#space/utils/multiplyMatrix.ts";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
 import { bradfordD50ToD65, bradfordD65ToD50 } from "#spaces/xyz/constants";
 
 /**

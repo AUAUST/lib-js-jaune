@@ -1,17 +1,17 @@
-import { lab } from "#spaces/lab/adapters/lab";
-import { lch } from "#spaces/lab/adapters/lch";
-import { oklab } from "#spaces/oklab/adapters/oklab";
-import { oklch } from "#spaces/oklab/adapters/oklch";
-import { a98Rgb } from "#spaces/rgb/adapters/a98Rgb";
-import { displayP3 } from "#spaces/rgb/adapters/displayP3";
-import { prophotoRgb } from "#spaces/rgb/adapters/prophotoRgb";
-import { rec2020 } from "#spaces/rgb/adapters/rec2020";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear";
-import { xyzD50 } from "#spaces/xyz/adapters/xyzD50";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
-import type { CssNotation } from "#formats/css/types/CssNotation";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import { lab } from "#spaces/lab/adapters/lab.ts";
+import { lch } from "#spaces/lab/adapters/lch.ts";
+import { oklab } from "#spaces/oklab/adapters/oklab.ts";
+import { oklch } from "#spaces/oklab/adapters/oklch.ts";
+import { a98Rgb } from "#spaces/rgb/adapters/a98Rgb.ts";
+import { displayP3 } from "#spaces/rgb/adapters/displayP3.ts";
+import { prophotoRgb } from "#spaces/rgb/adapters/prophotoRgb.ts";
+import { rec2020 } from "#spaces/rgb/adapters/rec2020.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear.ts";
+import { xyzD50 } from "#spaces/xyz/adapters/xyzD50.ts";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
+import type { CssNotation } from "#formats/css/types";
+import type { ColorSpace } from "#space/ports";
 
 function byId(spaces: readonly ColorSpace[]): ReadonlyMap<string, ColorSpace> {
   return new Map(spaces.map((space) => [space.id, space] as const));

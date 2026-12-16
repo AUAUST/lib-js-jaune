@@ -10,7 +10,7 @@ import {
 import { convertCoords } from "@auaust/jaune/space";
 import { xyzD65 } from "@auaust/jaune/xyz";
 
-import { expectCoordsClose } from "#tests/src/space/utils/expectCoordsClose";
+import { expectCoordsClose } from "#tests/helpers/expectCoordsClose.ts";
 
 describe("wide-gamut RGB spaces", () => {
   test.each([

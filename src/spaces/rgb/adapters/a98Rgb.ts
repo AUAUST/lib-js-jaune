@@ -1,15 +1,15 @@
 import { abs, pow, sign } from "@auaust/toolkit/math";
 
-import { createSpace } from "#space/utils/createSpace";
-import { multiplyMatrix } from "#space/utils/multiplyMatrix";
-import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { multiplyMatrix } from "#space/utils/multiplyMatrix.ts";
+import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear.ts";
 import {
   a98RgbGamma,
   a98RgbLinearToXyzD65,
   xyzD65ToA98RgbLinear,
 } from "#spaces/rgb/constants";
-import { transferChannels } from "#spaces/rgb/utils/transferChannels";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
+import { transferChannels } from "#spaces/rgb/utils/transferChannels.ts";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
 
 function toLinear(value: number): number {
   return sign(value) * pow(abs(value), a98RgbGamma);

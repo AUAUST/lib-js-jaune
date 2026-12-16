@@ -1,10 +1,10 @@
 import { getOrSet } from "@auaust/toolkit/maplike";
 
-import { parseHex } from "#formats/hex/utils/parseHex";
+import { parseHex } from "#formats/hex/utils/parseHex.ts";
 import { namedColorsMap } from "#formats/named/constants";
-import { isNamedColor } from "#formats/named/utils/isNamedColor";
-import type { Color } from "#color/types/Color";
-import type { NamedColor } from "#formats/named/types/NamedColor";
+import { isNamedColor } from "#formats/named/utils/isNamedColor.ts";
+import type { Color } from "#color/types";
+import type { NamedColor } from "#formats/named/types";
 
 const records = new Map<NamedColor, Color>();
 

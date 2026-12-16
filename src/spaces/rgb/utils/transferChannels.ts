@@ -1,4 +1,4 @@
-import type { Coords } from "#space/types/Coords";
+import type { Coords } from "#space/types";
 
 /**
  * Applies the channel transfer function `transfer` to each of `coords` into

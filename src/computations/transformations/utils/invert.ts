@@ -1,7 +1,7 @@
-import { createColor } from "#color/utils/createColor";
-import { convertCoords } from "#space/utils/convertCoords";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
+import { createColor } from "#color/utils/createColor.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
 
 /**
  * `color` with each sRGB channel inverted, in the space of `color` and

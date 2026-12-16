@@ -1,8 +1,8 @@
 import { abs, pow, sign } from "@auaust/toolkit/math";
 
-import { createSpace } from "#space/utils/createSpace";
-import { multiplyMatrix } from "#space/utils/multiplyMatrix";
-import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { multiplyMatrix } from "#space/utils/multiplyMatrix.ts";
+import { srgbLinear } from "#spaces/rgb/adapters/srgbLinear.ts";
 import {
   rec2020Alpha,
   rec2020Beta,
@@ -11,8 +11,8 @@ import {
   rec2020LinearToXyzD65,
   xyzD65ToRec2020Linear,
 } from "#spaces/rgb/constants";
-import { transferChannels } from "#spaces/rgb/utils/transferChannels";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
+import { transferChannels } from "#spaces/rgb/utils/transferChannels.ts";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
 
 function toLinear(value: number): number {
   const magnitude = abs(value);

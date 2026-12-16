@@ -1,6 +1,6 @@
 import { isArray, isFinite, isFunction, isObject } from "@auaust/toolkit/guard";
 
-import type { Color } from "#color/types/Color";
+import type { Color } from "#color/types";
 
 /**
  * Whether `value` has the `Color` shape: a space with conversion kernels, three

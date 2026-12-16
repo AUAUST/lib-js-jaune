@@ -1,10 +1,10 @@
-import { convert } from "#color/utils/convert";
-import { createColor } from "#color/utils/createColor";
+import { convert } from "#color/utils/convert.ts";
+import { createColor } from "#color/utils/createColor.ts";
 import { hueInterpolation, mixAmount } from "#computations/mix/constants";
-import { interpolateCoords } from "#computations/mix/utils/interpolateCoords";
-import { oklab } from "#spaces/oklab/adapters/oklab";
-import type { Color } from "#color/types/Color";
-import type { MixOptions } from "#computations/mix/types/MixOptions";
+import { interpolateCoords } from "#computations/mix/utils/interpolateCoords.ts";
+import { oklab } from "#spaces/oklab/adapters/oklab.ts";
+import type { Color } from "#color/types";
+import type { MixOptions } from "#computations/mix/types";
 
 /**
  * `a` and `b` interpolated like CSS `color-mix()` in `space`, `oklab` by default,

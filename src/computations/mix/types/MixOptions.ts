@@ -1,5 +1,5 @@
-import type { HueInterpolation } from "#computations/mix/types/HueInterpolation";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import type { HueInterpolation } from "#computations/mix/types/HueInterpolation.ts";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * How `mix` interpolates two colors.

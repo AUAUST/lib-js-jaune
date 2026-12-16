@@ -1,4 +1,4 @@
-import type { MixOptions } from "#computations/mix/types/MixOptions";
+import type { MixOptions } from "#computations/mix/types/MixOptions.ts";
 
 /**
  * How `createGradient` interpolates between stops.

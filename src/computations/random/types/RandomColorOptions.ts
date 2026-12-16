@@ -1,6 +1,6 @@
-import type { ChannelRange } from "#computations/random/types/ChannelRange";
-import type { ChannelRanges } from "#computations/random/types/ChannelRanges";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import type { ChannelRange } from "#computations/random/types/ChannelRange.ts";
+import type { ChannelRanges } from "#computations/random/types/ChannelRanges.ts";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * How `randomColor` draws a color.

@@ -1,10 +1,10 @@
 import { max } from "@auaust/toolkit/math";
 
-import { createColor } from "#color/utils/createColor";
+import { createColor } from "#color/utils/createColor.ts";
 import { adjustmentAmount } from "#computations/transformations/constants";
-import { convertCoords } from "#space/utils/convertCoords";
-import { oklch } from "#spaces/oklab/adapters/oklch";
-import type { Color } from "#color/types/Color";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { oklch } from "#spaces/oklab/adapters/oklch.ts";
+import type { Color } from "#color/types";
 
 /**
  * `color` with its OKLCH chroma scaled by `1 + amount`, never below 0, in the

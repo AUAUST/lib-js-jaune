@@ -1,8 +1,8 @@
 import { abs, clamp, max, min, sqrt } from "@auaust/toolkit/math";
 
 import { blendLuminosityWeights } from "#computations/composite/constants";
-import type { BlendMode } from "#computations/composite/types/BlendMode";
-import type { Coords } from "#space/types/Coords";
+import type { BlendMode } from "#computations/composite/types";
+import type { Coords } from "#space/types";
 
 const [redWeight, greenWeight, blueWeight] = blendLuminosityWeights;
 

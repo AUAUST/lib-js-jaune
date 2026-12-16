@@ -1,8 +1,8 @@
 import { abs } from "@auaust/toolkit/math";
 
 import { equalityTolerance } from "#computations/metrics/constants";
-import { deltaE } from "#computations/metrics/utils/deltaE";
-import type { Color } from "#color/types/Color";
+import { deltaE } from "#computations/metrics/utils/deltaE.ts";
+import type { Color } from "#color/types";
 
 /**
  * Whether `a` and `b` show the same color, whatever their spaces: their `deltaE`

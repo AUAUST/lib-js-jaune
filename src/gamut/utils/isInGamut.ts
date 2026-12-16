@@ -1,7 +1,7 @@
-import { isInGamutCoords } from "#gamut/utils/isInGamutCoords";
-import { convertCoords } from "#space/utils/convertCoords";
-import type { Color } from "#color/types/Color";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import { isInGamutCoords } from "#gamut/utils/isInGamutCoords.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import type { Color } from "#color/types";
+import type { ColorSpace } from "#space/ports";
 
 const scratch: [number, number, number] = [0, 0, 0];
 

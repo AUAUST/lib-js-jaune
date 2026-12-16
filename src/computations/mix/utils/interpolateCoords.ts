@@ -1,7 +1,7 @@
-import { normalizeHue } from "#space/utils/normalizeHue";
-import type { HueInterpolation } from "#computations/mix/types/HueInterpolation";
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { Coords } from "#space/types/Coords";
+import { normalizeHue } from "#space/utils/normalizeHue.ts";
+import type { HueInterpolation } from "#computations/mix/types";
+import type { ColorSpace } from "#space/ports";
+import type { Coords } from "#space/types";
 
 function fixHues(
   from: number,

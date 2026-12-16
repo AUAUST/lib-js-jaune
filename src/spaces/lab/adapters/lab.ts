@@ -1,8 +1,8 @@
 import { cbrt } from "@auaust/toolkit/math";
 
-import { createSpace } from "#space/utils/createSpace";
+import { createSpace } from "#space/utils/createSpace.ts";
 import { cieEpsilon, cieKappa, d50White } from "#spaces/lab/constants";
-import { xyzD50 } from "#spaces/xyz/adapters/xyzD50";
+import { xyzD50 } from "#spaces/xyz/adapters/xyzD50.ts";
 
 /**
  * CIE Lab on the D50 white point, unbounded.

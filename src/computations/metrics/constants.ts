@@ -16,7 +16,7 @@ export const contrastFlare = 0.05;
 export const equalityTolerance = 1e-5;
 
 /**
- * Exponent APCA raises sRGB channels to for its screen luminance.
+ * Exponent of the sRGB channels in APCA screen luminance.
  */
 export const apcaMainTrc = 2.4;
 

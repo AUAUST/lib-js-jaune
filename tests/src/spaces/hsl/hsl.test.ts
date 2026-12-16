@@ -4,7 +4,7 @@ import { hsl, hwb } from "@auaust/jaune/hsl";
 import { srgb } from "@auaust/jaune/rgb";
 import { convertCoords } from "@auaust/jaune/space";
 
-import { expectCoordsClose } from "#tests/src/space/utils/expectCoordsClose";
+import { expectCoordsClose } from "#tests/helpers/expectCoordsClose.ts";
 
 describe("hsl and hwb", () => {
   test("convert pure red and back", () => {

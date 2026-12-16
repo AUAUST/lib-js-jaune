@@ -1,6 +1,6 @@
 import { hypot } from "@auaust/toolkit/math";
 
-import type { Coords } from "#space/types/Coords";
+import type { Coords } from "#space/types";
 
 /**
  * The Euclidean distance between two OKLab coordinate triples.

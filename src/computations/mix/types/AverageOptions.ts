@@ -1,4 +1,4 @@
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * How `average` weighs and combines colors.

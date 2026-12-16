@@ -4,7 +4,7 @@ import { oklab, oklch } from "@auaust/jaune/oklab";
 import { srgb } from "@auaust/jaune/rgb";
 import { convertCoords } from "@auaust/jaune/space";
 
-import { expectCoordsClose } from "#tests/src/space/utils/expectCoordsClose";
+import { expectCoordsClose } from "#tests/helpers/expectCoordsClose.ts";
 
 describe("perceptual spaces", () => {
   test("convert sRGB white to OKLab", () => {

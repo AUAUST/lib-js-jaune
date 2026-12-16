@@ -1,7 +1,7 @@
-import { createColor } from "#color/utils/createColor";
-import { convertCoords } from "#space/utils/convertCoords";
-import type { Color } from "#color/types/Color";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import { createColor } from "#color/utils/createColor.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import type { Color } from "#color/types";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * `color` itself when already in `space`, otherwise a new record converted into

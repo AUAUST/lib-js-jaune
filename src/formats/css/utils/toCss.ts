@@ -1,13 +1,13 @@
-import { convert } from "#color/utils/convert";
+import { convert } from "#color/utils/convert.ts";
 import { rgbChannelMax } from "#formats/channels/constants";
 import { cssPrecision } from "#formats/css/constants";
-import { cssSpace } from "#formats/css/utils/cssSpace";
-import { isInGamut } from "#gamut/utils/isInGamut";
-import { hsl } from "#spaces/hsl/adapters/hsl";
-import { hwb } from "#spaces/hsl/adapters/hwb";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
-import type { ToCssOptions } from "#formats/css/types/ToCssOptions";
+import { cssSpace } from "#formats/css/utils/cssSpace.ts";
+import { isInGamut } from "#gamut/utils/isInGamut.ts";
+import { hsl } from "#spaces/hsl/adapters/hsl.ts";
+import { hwb } from "#spaces/hsl/adapters/hwb.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
+import type { ToCssOptions } from "#formats/css/types";
 
 function write(value: number, precision: number): string {
   const rounded = Number(value.toPrecision(precision));

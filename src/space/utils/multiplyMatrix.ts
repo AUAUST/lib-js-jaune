@@ -1,5 +1,4 @@
-import type { Coords } from "#space/types/Coords";
-import type { Matrix3 } from "#space/types/Matrix3";
+import type { Coords, Matrix3 } from "#space/types";
 
 /**
  * Multiplies `matrix` by the `coords` column vector into `out`, and returns

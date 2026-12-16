@@ -1,5 +1,5 @@
-import type { ColorEncoding } from "#color/ports/ColorEncoding";
-import type { RandomColorOptions } from "#computations/random/types/RandomColorOptions";
+import type { ColorEncoding } from "#color/ports";
+import type { RandomColorOptions } from "#computations/random/types/RandomColorOptions.ts";
 
 /**
  * How `randomColors` draws and encodes its colors.

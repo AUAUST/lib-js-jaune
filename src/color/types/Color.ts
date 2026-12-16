@@ -1,5 +1,5 @@
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { Coords } from "#space/types/Coords";
+import type { ColorSpace } from "#space/ports";
+import type { Coords } from "#space/types";
 
 /**
  * A frozen color: coordinates in a color space and an alpha.

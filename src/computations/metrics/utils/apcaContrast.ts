@@ -16,10 +16,10 @@ import {
   apcaScaleBlackOnWhite,
   apcaScaleWhiteOnBlack,
 } from "#computations/metrics/constants";
-import { flattenOnBackdrop } from "#computations/metrics/utils/flattenOnBackdrop";
-import { convertCoords } from "#space/utils/convertCoords";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { Color } from "#color/types/Color";
+import { flattenOnBackdrop } from "#computations/metrics/utils/flattenOnBackdrop.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { Color } from "#color/types";
 
 const scratch: [number, number, number] = [0, 0, 0];
 

@@ -1,4 +1,4 @@
-import type { HueInterpolation } from "#computations/mix/types/HueInterpolation";
+import type { HueInterpolation } from "#computations/mix/types";
 
 /**
  * The weight of the second color `mix` applies by default.

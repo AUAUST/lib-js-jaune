@@ -1,7 +1,7 @@
 import { gamutEpsilon } from "#gamut/constants";
-import { convertCoords } from "#space/utils/convertCoords";
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { Coords } from "#space/types/Coords";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import type { ColorSpace } from "#space/ports";
+import type { Coords } from "#space/types";
 
 const scratch: [number, number, number] = [0, 0, 0];
 

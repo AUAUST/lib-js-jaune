@@ -1,5 +1,5 @@
-import { createPolarSpace } from "#space/utils/createPolarSpace";
-import { oklab } from "#spaces/oklab/adapters/oklab";
+import { createPolarSpace } from "#space/utils/createPolarSpace.ts";
+import { oklab } from "#spaces/oklab/adapters/oklab.ts";
 import { oklabAchromaticThreshold } from "#spaces/oklab/constants";
 
 /**

@@ -1,11 +1,11 @@
 import { defaultAlpha } from "#color/constants";
-import { colorEncoding } from "#color/utils/colorEncoding";
-import { randomChannel } from "#computations/random/utils/randomChannel";
-import { convertCoords } from "#space/utils/convertCoords";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { ColorEncoding } from "#color/ports/ColorEncoding";
-import type { Color } from "#color/types/Color";
-import type { RandomColorsOptions } from "#computations/random/types/RandomColorsOptions";
+import { colorEncoding } from "#color/utils/colorEncoding.ts";
+import { randomChannel } from "#computations/random/utils/randomChannel.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { ColorEncoding } from "#color/ports";
+import type { Color } from "#color/types";
+import type { RandomColorsOptions } from "#computations/random/types";
 
 /**
  * Yields `count` random colors in `encoding`, records in `space` by default. Each

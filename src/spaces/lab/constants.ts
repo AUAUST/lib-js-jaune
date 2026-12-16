@@ -1,4 +1,4 @@
-import type { Coords } from "#space/types/Coords";
+import type { Coords } from "#space/types";
 
 /**
  * CIE κ, 24389/27, per CSS Color 4.

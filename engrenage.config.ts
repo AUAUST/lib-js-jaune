@@ -6,10 +6,11 @@ import {
   entry,
   enums,
   errors,
-  fixtures,
   index,
   operations,
   ports,
+  services,
+  testfixtures,
   testsetup,
   types,
   utils,
@@ -31,8 +32,14 @@ const roles = [
 export default defineConfig({
   preset: "library",
   visibility: "private",
+  environments: {
+    src: {
+      execution: {
+        syntax: "2026-11",
+      },
+    },
+  },
   src: {
-    baseline: "2026-11",
     roles: [
       index(),
       entry(),
@@ -58,10 +65,13 @@ export default defineConfig({
         effects: "confined",
         collected: true,
       }),
+      services({
+        effects: "confined",
+      }),
     ],
   },
   tests: {
-    roles: [...roles, fixtures(), testsetup()],
+    roles: [...roles, testfixtures(), testsetup()],
     mirror: true,
   },
   scripts: {

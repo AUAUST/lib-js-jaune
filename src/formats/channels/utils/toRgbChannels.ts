@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { toRgbTuple } from "#formats/channels/utils/toRgbTuple";
-import type { Color } from "#color/types/Color";
-import type { RgbChannels } from "#formats/channels/types/RgbChannels";
+import { toRgbTuple } from "#formats/channels/utils/toRgbTuple.ts";
+import type { Color } from "#color/types";
+import type { RgbChannels } from "#formats/channels/types";
 
 /**
  * The frozen channels of `color` gamut-mapped to `srgb`: rounded 0–255 `r`, `g`

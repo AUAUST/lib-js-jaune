@@ -8,12 +8,12 @@ import {
   toRadians,
 } from "@auaust/toolkit/math";
 
-import { createColor } from "#color/utils/createColor";
-import { convertCoords } from "#space/utils/convertCoords";
-import { normalizeHue } from "#space/utils/normalizeHue";
-import { oklab } from "#spaces/oklab/adapters/oklab";
-import type { Color } from "#color/types/Color";
-import type { AverageOptions } from "#computations/mix/types/AverageOptions";
+import { createColor } from "#color/utils/createColor.ts";
+import { convertCoords } from "#space/utils/convertCoords.ts";
+import { normalizeHue } from "#space/utils/normalizeHue.ts";
+import { oklab } from "#spaces/oklab/adapters/oklab.ts";
+import type { Color } from "#color/types";
+import type { AverageOptions } from "#computations/mix/types";
 
 function resolveWeights(
   count: number,
@@ -49,16 +49,20 @@ function resolveWeights(
     throw new RangeError("Averaging weights must not all be 0.");
   }
 
-  return weights.map((weight) => weight / total);
+  const sum = total;
+
+  return weights.map((weight) => weight / sum);
 }
 
 /**
  * The weighted mean of `colors` in `space`, `oklab` by default, over premultiplied
- * coordinates. A hue channel averages as the angle of the weighted sum of unit
- * vectors from non-achromatic colors, keeping the heaviest such color's hue when
- * that sum is zero, and 0 when every color is achromatic. Returns a record in
- * `space`. Throws a `RangeError` when `colors` is empty, `weights` differs in
- * length, or a weight is negative, non-finite, or all are 0.
+ * coordinates. A hue channel averages as the angle of the weighted sum of
+ * unit vectors from non-achromatic colors, keeping the heaviest such color's
+ * hue when that sum is zero, and 0 when every color is achromatic. Returns
+ * a record in `space`.
+ *
+ * @throws {RangeError} when `colors` is empty, `weights` differs in length, or
+ * a weight is negative, non-finite, or all are 0.
  */
 export function average(
   colors: readonly Color[],

@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["**/*.ts"],
+  "exclude": ["**/fixtures/**"],
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/typescript/tsconfig.tests.tsbuildinfo",
+    "rootDir": "..",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "types": ["node"]
+  }
+}

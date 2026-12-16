@@ -1,4 +1,4 @@
-import { createSpace } from "#space/utils/createSpace";
+import { createSpace } from "#space/utils/createSpace.ts";
 
 function copy(
   coords: readonly [number, number, number],

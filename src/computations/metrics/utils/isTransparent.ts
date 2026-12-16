@@ -1,4 +1,4 @@
-import type { Color } from "#color/types/Color";
+import type { Color } from "#color/types";
 
 /**
  * Whether `color` is fully transparent.

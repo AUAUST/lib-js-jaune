@@ -1,7 +1,6 @@
 import { namedColorsMap } from "#formats/named/constants";
-import { isNamedColor } from "#formats/named/utils/isNamedColor";
-import type { MaybeNamedColor } from "#formats/named/types/MaybeNamedColor";
-import type { NamedColor } from "#formats/named/types/NamedColor";
+import { isNamedColor } from "#formats/named/utils/isNamedColor.ts";
+import type { MaybeNamedColor, NamedColor } from "#formats/named/types";
 
 /**
  * Returns the corresponding HEX value of a named color, matched

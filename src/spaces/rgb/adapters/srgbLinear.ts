@@ -1,7 +1,7 @@
-import { createSpace } from "#space/utils/createSpace";
-import { multiplyMatrix } from "#space/utils/multiplyMatrix";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { multiplyMatrix } from "#space/utils/multiplyMatrix.ts";
 import { srgbLinearToXyzD65, xyzD65ToSrgbLinear } from "#spaces/rgb/constants";
-import { xyzD65 } from "#spaces/xyz/adapters/xyzD65";
+import { xyzD65 } from "#spaces/xyz/adapters/xyzD65.ts";
 
 /**
  * Linear-light sRGB, bounded by its own [0, 1] cube.

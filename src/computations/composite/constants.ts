@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { BlendMode } from "#computations/composite/types/BlendMode";
+import type { BlendMode } from "#computations/composite/types";
 
 /**
  * The blend mode `composite` applies by default.

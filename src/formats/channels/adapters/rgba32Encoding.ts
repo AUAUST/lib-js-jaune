@@ -2,9 +2,9 @@ import { round } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
 import { rgbChannelMax } from "#formats/channels/constants";
-import { clipCoordsToGamut } from "#gamut/utils/clipCoordsToGamut";
-import { srgb } from "#spaces/rgb/adapters/srgb";
-import type { ColorEncoding } from "#color/ports/ColorEncoding";
+import { clipCoordsToGamut } from "#gamut/utils/clipCoordsToGamut.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
+import type { ColorEncoding } from "#color/ports";
 
 const scratch: [number, number, number] = [0, 0, 0];
 

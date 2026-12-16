@@ -73,7 +73,6 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `enums` | Enumerations, one per module. |  |  | values `named-match`, types `named-match` | pure |  | `src`, `tests`, `tooling` |
 | `operations` | Effectful logic of the domain, each call keeping no state afterwards. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests`, `tooling` |
 | `factories` | Effectful instance factories implementing `apis/` interfaces, each call returning a new instance whose methods share state; port implementations and tool plugins stay in their roles. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests`, `tooling` |
-| `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful, stateful |  | `src`, `tests`, `tooling` |
 | `evaluated` | A module whose evaluation is its behavior. | `*.config.ts` |  |  | effectful |  | `src`, `tooling` |
 | `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `src`, `tests`, `tooling` |
 | `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests`, `tooling` |
@@ -84,6 +83,8 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `named` | confined | public, collected | `src` |
 | `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public, collected | `src` |
 | `adapters` | Implementations of other domains' ports, importable module by module. |  |  | values `named-match`, types `named-match` | confined | public, collected | `src` |
+| `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | confined, stateful |  | `src` |
+| `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful, stateful |  | `tests`, `tooling` |
 | `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | pure | public | `tests`, `tooling` |

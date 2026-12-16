@@ -2,14 +2,16 @@ import { isArray } from "@auaust/toolkit/guard";
 import { clamp, log } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
-import { convert } from "#color/utils/convert";
+import { convert } from "#color/utils/convert.ts";
 import { gradientHint, hueInterpolation } from "#computations/mix/constants";
-import { interpolateCoords } from "#computations/mix/utils/interpolateCoords";
-import { oklab } from "#spaces/oklab/adapters/oklab";
-import type { Color } from "#color/types/Color";
-import type { Gradient } from "#computations/mix/types/Gradient";
-import type { GradientOptions } from "#computations/mix/types/GradientOptions";
-import type { GradientStop } from "#computations/mix/types/GradientStop";
+import { interpolateCoords } from "#computations/mix/utils/interpolateCoords.ts";
+import { oklab } from "#spaces/oklab/adapters/oklab.ts";
+import type { Color } from "#color/types";
+import type {
+  Gradient,
+  GradientOptions,
+  GradientStop,
+} from "#computations/mix/types";
 
 function resolvePositions(stops: readonly GradientStop[]): readonly number[] {
   const positions = stops.map((stop) => {
@@ -51,9 +53,10 @@ function resolvePositions(stops: readonly GradientStop[]): readonly number[] {
     }
 
     const start = index - 1;
+    const next = index + 1;
 
     const end = positions.findIndex((candidate, candidateIndex) => {
-      return candidateIndex > index && candidate != null;
+      return candidateIndex >= next && candidate != null;
     });
 
     const from = resolved[start] ?? 0;
@@ -69,9 +72,10 @@ function resolvePositions(stops: readonly GradientStop[]): readonly number[] {
  * A frozen gradient through `stops`, following CSS gradient stops: unpositioned
  * stops spread evenly between their positioned neighbors, the first defaulting to
  * 0 and the last to 1. Interpolates in `space`, `oklab` by default, like `mix`,
- * easing each span by the transition `hint`. Throws a `RangeError` when there
- * are fewer than 2 stops, a position lies outside [0, 1] or below an earlier
- * one, or `hint` is outside (0, 1).
+ * easing each span by the transition `hint`.
+ *
+ * @throws {RangeError} when there are fewer than 2 stops, a position lies outside
+ * [0, 1] or below an earlier one, or `hint` is outside (0, 1).
  */
 export function createGradient(
   stops: readonly GradientStop[],

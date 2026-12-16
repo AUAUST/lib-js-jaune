@@ -1,5 +1,4 @@
-import type { ColorChannel } from "#space/types/ColorChannel";
-import type { Coords } from "#space/types/Coords";
+import type { ColorChannel, Coords } from "#space/types";
 
 /**
  * A color space: its channels, its position in the conversion tree and its

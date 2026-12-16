@@ -1,12 +1,12 @@
 import { max, min } from "@auaust/toolkit/math";
 
 import { hueChannel } from "#space/constants";
-import { createSpace } from "#space/utils/createSpace";
-import { normalizeHue } from "#space/utils/normalizeHue";
+import { createSpace } from "#space/utils/createSpace.ts";
+import { normalizeHue } from "#space/utils/normalizeHue.ts";
 import { hslAchromaticThreshold } from "#spaces/hsl/constants";
-import { hslToSrgbChannel } from "#spaces/hsl/utils/hslToSrgbChannel";
-import { srgbToHue } from "#spaces/hsl/utils/srgbToHue";
-import { srgb } from "#spaces/rgb/adapters/srgb";
+import { hslToSrgbChannel } from "#spaces/hsl/utils/hslToSrgbChannel.ts";
+import { srgbToHue } from "#spaces/hsl/utils/srgbToHue.ts";
+import { srgb } from "#spaces/rgb/adapters/srgb.ts";
 
 /**
  * HWB over gamma-encoded sRGB, bounded by the sRGB cube; hue 0 when achromatic.

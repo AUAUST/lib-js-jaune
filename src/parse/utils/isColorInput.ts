@@ -1,5 +1,5 @@
-import { colorType } from "#parse/utils/colorType";
-import type { ColorInput } from "#parse/types/ColorInput";
+import { colorType } from "#parse/utils/colorType.ts";
+import type { ColorInput } from "#parse/types";
 
 // @debt names match case-insensitively, so an uppercase name narrows to `ColorInput` though `NamedColor` lists lowercase names only.
 /**

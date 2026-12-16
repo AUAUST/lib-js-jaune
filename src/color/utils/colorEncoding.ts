@@ -1,10 +1,10 @@
 import { getOrSet } from "@auaust/toolkit/maplike";
 import { freeze } from "@auaust/toolkit/object";
 
-import { createColor } from "#color/utils/createColor";
-import type { ColorEncoding } from "#color/ports/ColorEncoding";
-import type { Color } from "#color/types/Color";
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import { createColor } from "#color/utils/createColor.ts";
+import type { ColorEncoding } from "#color/ports";
+import type { Color } from "#color/types";
+import type { ColorSpace } from "#space/ports";
 
 const encodings = new WeakMap<ColorSpace, ColorEncoding<Color>>();
 

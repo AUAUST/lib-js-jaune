@@ -1,4 +1,4 @@
-import type { ColorSpace } from "#space/ports/ColorSpace";
+import type { ColorSpace } from "#space/ports";
 
 /**
  * The input of `createSpace`: a `ColorSpace` whose `gamut` may be `"self"` for

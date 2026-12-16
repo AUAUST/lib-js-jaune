@@ -1,5 +1,5 @@
-import { isOpaque } from "#computations/metrics/utils/isOpaque";
-import type { Color } from "#color/types/Color";
+import { isOpaque } from "#computations/metrics/utils/isOpaque.ts";
+import type { Color } from "#color/types";
 
 /**
  * Whether `color` is at least partially transparent.

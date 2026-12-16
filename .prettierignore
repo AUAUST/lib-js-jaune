@@ -14,11 +14,14 @@ bun.lockb
 # Coverage
 /coverage
 
-# Agent stats
-/.ai/stats
+# Sync record
+/.engrenage/sync.json
 
 # Changelog
 /**/CHANGELOG.md
+
+# Migration record
+/.engrenage/migrations.json
 
 # ESLint
 /eslint-suppressions.json
@@ -26,7 +29,30 @@ bun.lockb
 # GitHub snapshot
 /.engrenage/github.json
 
+# Agent stats
+/.ai/stats
+
+# Agent records
+/.ai/backlog/*.yml
+/.ai/friction.yml
+/.ai/discarded.yml
+/.ai/pending.yml
+/.ai/missing.yml
+/.ai/instruction-lapse.yml
+
+# Agent rules
+/.claude/rules/project-map.md
+/.claude/rules/project-map/**/*.md
+/.claude/rules/planning-sheet.md
+/.claude/rules/planning-sheet/**/*.md
+
 # pnpm
 /pnpm-lock.yaml
+
+# Linked checkouts
+/.engrenage/links.json
+
+# Build sources
+/.engrenage/build-sources.json
 
 # @end

@@ -1,6 +1,6 @@
 import { isFinite, isObject, isUndefined } from "@auaust/toolkit/guard";
 
-import type { RgbChannels } from "#formats/channels/types/RgbChannels";
+import type { RgbChannels } from "#formats/channels/types";
 
 /**
  * Whether `value` is an object with finite `r`, `g` and `b` and, when present,

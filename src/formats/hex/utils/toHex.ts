@@ -1,9 +1,9 @@
 import { round } from "@auaust/toolkit/math";
 
 import { rgbChannelMax } from "#formats/channels/constants";
-import { toRgbTuple } from "#formats/channels/utils/toRgbTuple";
-import type { Color } from "#color/types/Color";
-import type { Hex } from "#formats/hex/types/Hex";
+import { toRgbTuple } from "#formats/channels/utils/toRgbTuple.ts";
+import type { Color } from "#color/types";
+import type { Hex } from "#formats/hex/types";
 
 function toDigits(byte: number): string {
   return byte.toString(16).padStart(2, "0");

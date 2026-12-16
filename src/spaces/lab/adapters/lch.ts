@@ -1,5 +1,5 @@
-import { createPolarSpace } from "#space/utils/createPolarSpace";
-import { lab } from "#spaces/lab/adapters/lab";
+import { createPolarSpace } from "#space/utils/createPolarSpace.ts";
+import { lab } from "#spaces/lab/adapters/lab.ts";
 import { labAchromaticThreshold } from "#spaces/lab/constants";
 
 /**

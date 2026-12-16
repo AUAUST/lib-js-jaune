@@ -1,16 +1,17 @@
 import { freeze } from "@auaust/toolkit/object";
 import type { Writable } from "@auaust/toolkit/types";
 
-import type { ColorSpace } from "#space/ports/ColorSpace";
-import type { ColorSpaceDefinition } from "#space/types/ColorSpaceDefinition";
+import type { ColorSpace } from "#space/ports";
+import type { ColorSpaceDefinition } from "#space/types";
 
 const channelIndices = freeze([0, 1, 2] as const);
 
 /**
- * Creates a frozen color space from `definition`, resolving `gamut: "self"`
- * to the created space and deriving `hueIndex`. Throws a `TypeError` when the
- * definition does not have exactly three channels, has several hue channels, or
- * has one without `isAchromatic`.
+ * Creates a frozen color space from `definition`, resolving `gamut: "self"` to
+ * the created space and deriving `hueIndex`.
+ *
+ * @throws {TypeError} when the definition does not have exactly three channels,
+ * has several hue channels, or has one without `isAchromatic`.
  */
 export function createSpace(definition: ColorSpaceDefinition): ColorSpace {
   const { channels, gamut } = definition;
