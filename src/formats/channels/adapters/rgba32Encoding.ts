@@ -1,30 +1,12 @@
-import { round } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
-import { rgbChannelMax } from "#formats/channels/constants";
-import { clipCoordsToGamut } from "#gamut/utils/clipCoordsToGamut.ts";
+import { rgba32Packer } from "#formats/channels/services/rgba32Packer.ts";
 import { srgb } from "#spaces/rgb/adapters/srgb.ts";
 import type { ColorEncoding } from "#color/ports";
 
-const scratch: [number, number, number] = [0, 0, 0];
-
-function toByte(value: number): number {
-  return round(value * rgbChannelMax);
-}
-
 const encoding: ColorEncoding<number> = {
   space: srgb,
-  encode(coords, alpha) {
-    const [r, g, b] = clipCoordsToGamut(srgb, coords, scratch);
-
-    return (
-      ((toByte(r) << 24) |
-        (toByte(g) << 16) |
-        (toByte(b) << 8) |
-        toByte(alpha)) >>>
-      0
-    );
-  },
+  encode: (coords, alpha) => rgba32Packer.pack(coords, alpha),
 };
 
 /**

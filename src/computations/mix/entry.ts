@@ -6,6 +6,7 @@ export { gradient } from "#computations/mix/utils/gradient.ts";
 export { interpolateCoords } from "#computations/mix/utils/interpolateCoords.ts";
 export { mix } from "#computations/mix/utils/mix.ts";
 export * from "#computations/mix/constants";
+export type * from "#computations/mix/apis";
 export type * from "#computations/mix/types";
 export type * from "#computations/mix/utils/average.ts";
 export type * from "#computations/mix/utils/createGradient.ts";

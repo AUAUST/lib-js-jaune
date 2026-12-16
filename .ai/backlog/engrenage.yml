@@ -14,7 +14,7 @@ entries:
     sites:
       - src/computations/mix/utils/interpolateCoords.ts:57
       - src/computations/metrics/utils/deltaE.ts:6-7
-      - src/computations/random/utils/randomColor.ts
+      - src/computations/random/operations/randomColor.ts
     want: Lint ranks a module by the effects of the callees it passes its module state or calls into
     facts:
       - "engrenage 0.28.3 gate --all passes on modules writing module-level scratch tuples through out arguments (source: gate run 2026-12-16)"

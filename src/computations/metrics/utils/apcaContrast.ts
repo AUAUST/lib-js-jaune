@@ -1,11 +1,7 @@
-import { abs, clamp, pow } from "@auaust/toolkit/math";
+import { abs, pow } from "@auaust/toolkit/math";
 
 import {
-  apcaBlackClamp,
-  apcaBlackThreshold,
-  apcaChannelWeights,
   apcaLowClip,
-  apcaMainTrc,
   apcaMinimumLuminanceDelta,
   apcaNormalBackground,
   apcaNormalText,
@@ -16,28 +12,9 @@ import {
   apcaScaleBlackOnWhite,
   apcaScaleWhiteOnBlack,
 } from "#computations/metrics/constants";
+import { colorMeter } from "#computations/metrics/services/colorMeter.ts";
 import { flattenOnBackdrop } from "#computations/metrics/utils/flattenOnBackdrop.ts";
-import { convertCoords } from "#space/utils/convertCoords.ts";
-import { srgb } from "#spaces/rgb/adapters/srgb.ts";
 import type { Color } from "#color/types";
-
-const scratch: [number, number, number] = [0, 0, 0];
-
-function screenLuminance(color: Color): number {
-  const coords = convertCoords(color.space, srgb, color.coords, scratch);
-
-  let y = 0;
-
-  for (let index = 0; index < 3; index++) {
-    y += (
-      apcaChannelWeights[index] * pow(clamp(coords[index], 0, 1), apcaMainTrc)
-    );
-  }
-
-  return y > apcaBlackThreshold
-    ? y
-    : y + pow(apcaBlackThreshold - y, apcaBlackClamp);
-}
 
 /**
  * The APCA-W3 0.0.98G-4g lightness contrast `Lc` of `text` on `background`,
@@ -57,8 +34,8 @@ export function apcaContrast(
     flatBackground,
   ] = flattenOnBackdrop(text, background, backdrop);
 
-  const textY = screenLuminance(flatText);
-  const backgroundY = screenLuminance(flatBackground);
+  const textY = colorMeter.screenLuminance(flatText);
+  const backgroundY = colorMeter.screenLuminance(flatBackground);
 
   if (abs(backgroundY - textY) < apcaMinimumLuminanceDelta) {
     return 0;

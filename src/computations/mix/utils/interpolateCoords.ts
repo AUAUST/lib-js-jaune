@@ -3,12 +3,12 @@ import type { HueInterpolation } from "#computations/mix/types";
 import type { ColorSpace } from "#space/ports";
 import type { Coords } from "#space/types";
 
-function fixHues(
+function interpolateHue(
   from: number,
   to: number,
   hue: HueInterpolation,
-  out: [number, number, number],
-): void {
+  t: number,
+): number {
   let first = normalizeHue(from);
   let second = normalizeHue(to);
 
@@ -50,11 +50,8 @@ function fixHues(
     }
   }
 
-  out[0] = first;
-  out[1] = second;
+  return normalizeHue(first + (second - first) * t);
 }
-
-const hues: [number, number, number] = [0, 0, 0];
 
 /**
  * Writes the CSS Color 4 interpolation at `t` between `from` and `to`, both in
@@ -90,9 +87,7 @@ export function interpolateCoords(
       ? from[hueIndex]
       : to[hueIndex];
 
-    fixHues(fromHue, toHue, hue, hues);
-
-    interpolatedHue = normalizeHue(hues[0] + (hues[1] - hues[0]) * t);
+    interpolatedHue = interpolateHue(fromHue, toHue, hue, t);
   }
 
   for (let index = 0; index < 3; index++) {

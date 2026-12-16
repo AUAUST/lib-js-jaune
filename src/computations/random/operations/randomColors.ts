@@ -1,6 +1,6 @@
 import { defaultAlpha } from "#color/constants";
 import { colorEncoding } from "#color/utils/colorEncoding.ts";
-import { randomChannel } from "#computations/random/utils/randomChannel.ts";
+import { randomChannel } from "#computations/random/operations/randomChannel.ts";
 import { convertCoords } from "#space/utils/convertCoords.ts";
 import { srgb } from "#spaces/rgb/adapters/srgb.ts";
 import type { ColorEncoding } from "#color/ports";

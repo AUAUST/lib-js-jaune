@@ -1,4 +1,5 @@
 import { defineConfig } from "@auaust/engrenage/config";
+import { apis } from "@auaust/engrenage/eslint/roles";
 import {
   adapters,
   constants,
@@ -58,6 +59,13 @@ export default defineConfig({
         collected: true,
       }),
       utils({
+        public: true,
+        collected: true,
+      }),
+      apis({
+        collected: true,
+      }),
+      operations({
         public: true,
         collected: true,
       }),

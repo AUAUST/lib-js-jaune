@@ -3,8 +3,8 @@ import { createGradient } from "#computations/mix/utils/createGradient.ts";
 import { convertCoords } from "#space/utils/convertCoords.ts";
 import type { ColorEncoding } from "#color/ports";
 import type { Color } from "#color/types";
+import type { Gradient } from "#computations/mix/apis";
 import type {
-  Gradient,
   GradientColorsOptions,
   GradientStop,
 } from "#computations/mix/types";

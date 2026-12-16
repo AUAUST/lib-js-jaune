@@ -8,6 +8,7 @@
     "#computations/composite/constants",
     "#computations/composite/types",
     "#computations/metrics/constants",
+    "#computations/mix/apis",
     "#computations/mix/constants",
     "#computations/mix/types",
     "#computations/random/types",

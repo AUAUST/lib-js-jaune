@@ -7,11 +7,8 @@ import { gradientHint, hueInterpolation } from "#computations/mix/constants";
 import { interpolateCoords } from "#computations/mix/utils/interpolateCoords.ts";
 import { oklab } from "#spaces/oklab/adapters/oklab.ts";
 import type { Color } from "#color/types";
-import type {
-  Gradient,
-  GradientOptions,
-  GradientStop,
-} from "#computations/mix/types";
+import type { Gradient } from "#computations/mix/apis";
+import type { GradientOptions, GradientStop } from "#computations/mix/types";
 
 function resolvePositions(stops: readonly GradientStop[]): readonly number[] {
   const positions = stops.map((stop) => {

@@ -40,6 +40,7 @@
     "#computations/composite/constants": "./src/computations/composite/constants.ts",
     "#computations/composite/types": "./src/computations/composite/types/index.ts",
     "#computations/metrics/constants": "./src/computations/metrics/constants.ts",
+    "#computations/mix/apis": "./src/computations/mix/apis/index.ts",
     "#computations/mix/constants": "./src/computations/mix/constants.ts",
     "#computations/mix/types": "./src/computations/mix/types/index.ts",
     "#computations/random/types": "./src/computations/random/types/index.ts",

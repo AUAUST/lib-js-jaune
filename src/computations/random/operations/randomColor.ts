@@ -1,4 +1,4 @@
-import { randomColors } from "#computations/random/utils/randomColors.ts";
+import { randomColors } from "#computations/random/operations/randomColors.ts";
 import type { Color } from "#color/types";
 import type { RandomColorOptions } from "#computations/random/types";
 

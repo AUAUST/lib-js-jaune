@@ -1,4 +1,4 @@
-import { getOrSet } from "@auaust/toolkit/maplike";
+import { memoize } from "@auaust/toolkit/function";
 
 import { parseHex } from "#formats/hex/utils/parseHex.ts";
 import { namedColorsMap } from "#formats/named/constants";
@@ -6,9 +6,7 @@ import { isNamedColor } from "#formats/named/utils/isNamedColor.ts";
 import type { Color } from "#color/types";
 import type { NamedColor } from "#formats/named/types";
 
-const records = new Map<NamedColor, Color>();
-
-function toRecord(name: NamedColor): Color {
+const toRecord = memoize((name: NamedColor): Color => {
   const color = parseHex(namedColorsMap[name]);
 
   if (!color) {
@@ -16,7 +14,7 @@ function toRecord(name: NamedColor): Color {
   }
 
   return color;
-}
+});
 
 /**
  * The cached `srgb` color of a CSS color name, matched case-insensitively, or
@@ -27,7 +25,5 @@ export function parseNamedColor(name: string): Color | undefined;
 export function parseNamedColor(name: string): Color | undefined {
   const lowercased = name.toLowerCase();
 
-  return isNamedColor(lowercased)
-    ? getOrSet(records, lowercased, () => toRecord(lowercased))
-    : undefined;
+  return isNamedColor(lowercased) ? toRecord(lowercased) : undefined;
 }

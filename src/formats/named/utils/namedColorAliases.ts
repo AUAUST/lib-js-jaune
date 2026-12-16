@@ -1,4 +1,4 @@
-import { getOrSet } from "@auaust/toolkit/maplike";
+import { memoize } from "@auaust/toolkit/function";
 import { freeze } from "@auaust/toolkit/object";
 
 import { namedColors } from "#formats/named/constants";
@@ -6,7 +6,15 @@ import { isNamedColor } from "#formats/named/utils/isNamedColor.ts";
 import { namedColorToHex } from "#formats/named/utils/namedColorToHex.ts";
 import type { NamedColor } from "#formats/named/types";
 
-const namedColorsAliasesCache = new Map<NamedColor, readonly NamedColor[]>();
+const aliasesOf = memoize((name: NamedColor): readonly NamedColor[] => {
+  const targetHex = namedColorToHex(name);
+
+  return freeze(
+    namedColors.filter((candidate) => {
+      return namedColorToHex(candidate) === targetHex;
+    }),
+  );
+});
 
 /**
  * Returns all the aliases of a named color, matched case-insensitively, including
@@ -19,13 +27,5 @@ export function namedColorAliases(name: NamedColor): readonly NamedColor[] {
     return [];
   }
 
-  return getOrSet(namedColorsAliasesCache, lowercased, () => {
-    const targetHex = namedColorToHex(lowercased);
-
-    return freeze(
-      namedColors.filter((candidate) => {
-        return namedColorToHex(candidate) === targetHex;
-      }),
-    );
-  });
+  return aliasesOf(lowercased);
 }
