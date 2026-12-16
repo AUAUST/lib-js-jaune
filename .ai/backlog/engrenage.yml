@@ -9,3 +9,14 @@ entries:
     want: Sync writes or checks `exports` in the order tsdown emits.
     done: "`sync --check` fails on `exports` the build would reorder."
     created: 2026-12-16T12:52:01Z
+  - id: BL-3454e8
+    title: Effect lint misses module-state writes made through a callee's argument, and randomness read inside a dependency
+    sites:
+      - src/computations/mix/utils/interpolateCoords.ts:57
+      - src/computations/metrics/utils/deltaE.ts:6-7
+      - src/computations/random/utils/randomColor.ts
+    want: Lint ranks a module by the effects of the callees it passes its module state or calls into
+    facts:
+      - "engrenage 0.28.3 gate --all passes on modules writing module-level scratch tuples through out arguments (source: gate run 2026-12-16)"
+      - "utils/random* call randomFloat from @auaust/toolkit/random, an observing read, yet lint keeps them in confined utils (source: same gate run)"
+    created: 2026-12-16T13:17:34Z

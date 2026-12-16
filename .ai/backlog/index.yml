@@ -10,6 +10,7 @@ engrenage:
   purpose: "`@auaust/engrenage` tooling Jaune builds and structures with."
   entries:
     - BL-44023f
+    - BL-3454e8
 parse:
   purpose: Input parsing and `ColorInput` narrowing.
   entries:
