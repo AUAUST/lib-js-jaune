@@ -1,0 +1,15 @@
+purpose: The `ColorSpace` port and its factories.
+entries:
+  - id: BL-79448c
+    title: ColorSpace lets hueIndex, isAchromatic and channels disagree; only createSpace enforces them
+    sites:
+      - src/space/ports/ColorSpace.ts:20
+      - src/space/ports/ColorSpace.ts:46-51
+      - src/space/utils/createSpace.ts:32
+      - src/space/utils/createPolarSpace.ts:58
+      - src/computations/mix/utils/average.ts:91
+      - src/computations/mix/utils/interpolateCoords.ts:82
+    why: Consumers read this port and still guard `isAchromatic` with `?.`; only the factory checks the pairing.
+    want: "A design choice for planning: encode the pairing in the type so consumers need no guard."
+    done: The type guarantees the pairing and the consumer guards are gone.
+    created: 2026-12-16T12:51:51Z

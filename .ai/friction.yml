@@ -1,0 +1,140 @@
+taps:
+  - {id: FR-39e886, at: 2026-12-16T12:53:23Z, note: "npm view: EBADDEVENGINES; used pnpm view outside the repo"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: npx engrenage planning --help again; used pnpm exec}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npx engrenage: used pnpm exec"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npx engrenage sync: used pnpm exec"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npx vitest: used pnpm exec"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npx prettier: used pnpm exec"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npx engrenage jscpd:new from the merging skill: used pnpm exec"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npx engrenage gate after bare engrenage: used pnpm exec"}
+  - {id: FR-39e886, at: 2026-12-16T12:53:24Z, note: "npm pkg set to add a script: edited package.json directly"}
+  - {id: FR-e2ee87, at: 2026-12-16T12:53:24Z, note: bare engrenage planning issue claim}
+  - {id: FR-e2ee87, at: 2026-12-16T12:53:24Z, note: bare engrenage gate}
+  - {id: FR-e2ee87, at: 2026-12-16T12:53:24Z, note: bare engrenage debt --json; used ./node_modules/.bin/engrenage}
+  - {id: FR-785144, at: 2026-12-16T12:53:24Z, note: grep --include=*.ts in engrenage sources; dropped the filter}
+  - {id: FR-785144, at: 2026-12-16T12:53:24Z, note: grep --include=*.ts and an unmatched ** path}
+  - {id: FR-ef5d56, at: 2026-12-16T12:53:24Z, note: looked up roles a domain entry re-exports; read planBarrels/listRootReexports in dist}
+  - {id: FR-f2bdab, at: 2026-12-16T12:53:24Z, note: grep -rn "a\|b" alternation matched literally; used grep -rnE}
+  - {id: FR-337123, at: 2026-12-16T12:53:24Z, note: stored a multi-word command in $E; zsh ran it as one command name; used a function}
+  - {id: FR-f993a8, at: 2026-12-16T12:53:24Z, note: "PreToolUse github hook: gh before pnpm install in a fresh worktree"}
+entries:
+  - id: FR-39e886
+    subject: npx or npm under pnpm devEngines
+    tried: ran `npx engrenage planning --help`
+    stopped: devEngines requires pnpm, so npx fails with EBADDEVENGINES; used `pnpm exec engrenage`
+    created: 2026-12-16T12:52:33Z
+  - id: FR-8c4a37
+    subject: gh label create description length
+    tried: wrote a label description over 100 characters
+    stopped: GitHub rejects it with HTTP 422; shortened and retried
+    created: 2026-12-16T12:52:35Z
+  - id: FR-ef5d56
+    subject: "engrenage barrels: roles re-exported by domain entries"
+    tried: expected every public role in domain entries
+    stopped: only roles both `public` and `collected`, and not `subpath`, are listed, with no doc; read `planBarrels` in the engrenage repo
+    created: 2026-12-16T12:52:37Z
+  - id: FR-4da436
+    subject: engrenage structure options undocumented
+    tried: looked for namespace, domain and mirror docs
+    stopped: no instruction lists them; read the generated `*Input.ts` types in the engrenage repo
+    created: 2026-12-16T12:52:39Z
+  - id: FR-09e36c
+    subject: BSD sed alternation
+    tried: deleted lines with a `\|` alternation in sed
+    stopped: BSD sed on macOS ignores it; used `grep -vE` instead
+    created: 2026-12-16T12:52:40Z
+  - id: FR-f2bdab
+    subject: grep is ugrep
+    tried: ran `grep "^[+-][^+-#]"` on a diff
+    stopped: ugrep rejects `+-#` as a class range; skipped the filter
+    created: 2026-12-16T12:52:42Z
+  - id: FR-337123
+    subject: zsh word splitting
+    tried: passed refs as an unquoted `$R` string
+    stopped: zsh does not split unquoted variables; used an array
+    created: 2026-12-16T12:52:44Z
+  - id: FR-c7ed25
+    subject: pnpm pack outside a package
+    tried: fetched a registry tarball with `pnpm pack culori` outside a package
+    stopped: fails without a package.json; used `curl` on `pnpm view … dist.tarball`
+    created: 2026-12-16T12:52:46Z
+  - id: FR-dbdc00
+    subject: "planning skill: plan subIssues sections type"
+    tried: wrote plan `subIssues` `sections` as a comma string
+    stopped: "`check` expects an array; the skill names the key without its type"
+    created: 2026-12-16T12:52:48Z
+  - id: FR-ae46fb
+    subject: planning issue claim on a closed one-line issue
+    tried: claimed a closed one-line issue to close it
+    stopped: publish rejected the body as a header and the claim left `Drafting` on GitHub; re-claimed, added a section, cleared Blockers by hand
+    created: 2026-12-16T12:52:50Z
+  - id: FR-e2ee87
+    subject: engrenage not on PATH
+    tried: ran bare `engrenage planning walk check`
+    stopped: not on PATH; used `pnpm exec engrenage`
+    created: 2026-12-16T12:52:51Z
+  - id: FR-4b0913
+    subject: "engrenage sync: namespace children option"
+    tried: 'put `children: "domains"` in `.namespace.json` as an issue asked'
+    stopped: the schema rejects it as config-only; dropped it, each child has its own `.domain.json`
+    created: 2026-12-16T12:52:53Z
+  - id: FR-f993a8
+    subject: PreToolUse hooks in a fresh worktree
+    tried: ran Bash and gh in a fresh worktree before `pnpm install`
+    stopped: "every call blocked: the hooks need engrenage installed; installed dependencies in the worktree first"
+    created: 2026-12-16T12:52:55Z
+  - id: FR-9e2050
+    subject: auto mode classifier denied a scratch install
+    tried: npm-installed colorjs.io in the scratchpad for a gamut-mapping reference value
+    stopped: denied; settled the test bound from the CSS Color 4 algorithm instead
+    created: 2026-12-16T12:52:57Z
+  - id: FR-785144
+    subject: zsh nomatch on unquoted globs
+    tried: ran `grep -rn … --include=*.ts`
+    stopped: zsh nomatch aborted the command; quoted the pattern
+    created: 2026-12-16T12:52:58Z
+  - id: FR-2d82cf
+    subject: worktree isolation check on long heredocs
+    tried: wrote files with one long heredoc Bash command
+    stopped: refused as too complex; wrote files with Write instead
+    created: 2026-12-16T12:53:00Z
+  - id: FR-8f5e0d
+    subject: vitest console output
+    tried: console.log in a probe test
+    stopped: printed nothing; threw an Error carrying the values
+    created: 2026-12-16T12:53:02Z
+  - id: FR-2c0a61
+    subject: debugging skill missing from the skill list
+    tried: invoked /debugging
+    stopped: not in the session skill list (disable-model-invocation); read .claude/skills/debugging/SKILL.md directly
+    created: 2026-12-16T12:53:03Z
+  - id: FR-d72b8f
+    subject: engrenage eslint:fix scope
+    tried: ran it without file arguments expecting per-file use
+    stopped: it lints the whole project; pass file paths
+    created: 2026-12-16T12:53:05Z
+  - id: FR-38da74
+    subject: SendMessage past context limit
+    tried: resumed the integration merger past 2× its context
+    stopped: refused; started a new merger with a carry-over
+    created: 2026-12-16T12:53:07Z
+  - id: FR-ca96bf
+    subject: compound commands in a worktree agent
+    tried: chained `cd && git …`
+    stopped: the isolation guard refused it; split into plain separate commands
+    created: 2026-12-16T12:53:09Z
+  - id: FR-4babb7
+    subject: git apply across an uncommitted log
+    tried: ran `git apply --index` on a worktree patch touching .ai/friction.md
+    stopped: failed against main's uncommitted line; used --3way and union-resolved
+    created: 2026-12-16T12:53:11Z
+  - id: FR-f373ea
+    subject: gh issue view --repo name
+    tried: used `--repo AUAUST/jaune`
+    stopped: GraphQL found no such repository; ran without `--repo` in the checkout
+    created: 2026-12-16T12:53:13Z
+  - id: FR-9f23af
+    subject: stale session hooks after an engrenage bump
+    tried: ran compound Bash commands after bumping engrenage 0.14.1 to 0.28.3 mid-session
+    stopped: hooks loaded at session start still ran the removed `engrenage agents claude hook` and blocked them; ran single commands, `--next` chains for metalbrain
+    created: 2026-12-16T12:53:15Z

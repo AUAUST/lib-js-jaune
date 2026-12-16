@@ -1,0 +1,24 @@
+# Generated from the backlog files by every backlog write. Do not edit.
+computations:
+  purpose: "Color computations: composite, metrics, transformations, mix helpers."
+  entries:
+    - BL-59defc
+    - BL-2ec516
+    - BL-31eb5f
+    - BL-93a6b3
+engrenage:
+  purpose: "`@auaust/engrenage` tooling Jaune builds and structures with."
+  entries:
+    - BL-44023f
+parse:
+  purpose: Input parsing and `ColorInput` narrowing.
+  entries:
+    - BL-30556a
+space:
+  purpose: The `ColorSpace` port and its factories.
+  entries:
+    - BL-79448c
+spaces:
+  purpose: "Concrete space adapters: rgb family transfer functions."
+  entries:
+    - BL-d52680

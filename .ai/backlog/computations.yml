@@ -1,0 +1,41 @@
+purpose: "Color computations: composite, metrics, transformations, mix helpers."
+entries:
+  - id: BL-59defc
+    title: softLight's stated NaN cause does not hold; negative backdrops reach it unclamped
+    sites:
+      - src/computations/composite/utils/blendCoords.ts:23
+      - src/computations/composite/utils/blendCoords.ts:31
+    why: "`sqrt` runs only for `backdrop > 0.25`; negative backdrops take the polynomial branch. `createColor` rejects only non-finite coords, so an out-of-range soft-light channel is stored unclamped. Needs verification."
+    want: A test pins the soft-light output range for negative and above-1 backdrops; clamp or document the input contract.
+    done: The output range matches the contract and the marker names the verified cause.
+    created: 2026-12-16T12:51:39Z
+  - id: BL-2ec516
+    title: closestNamedColor converts every named color to OKLab on each call
+    sites:
+      - src/computations/metrics/utils/closestNamedColor.ts:25-27
+      - src/formats/named/utils/parseNamedColor.ts:12
+    why: Each call re-parses and re-converts the whole named-color list; `namedColorAliases.ts` already caches per name.
+    want: A lazily built OKLab table of named colors, cached like `namedColorAliases`.
+    done: Each named color converts once per process.
+    created: 2026-12-16T12:51:40Z
+  - id: BL-31eb5f
+    title: luminance and lightness repeat the optional-backdrop compositing
+    sites:
+      - src/computations/metrics/utils/luminance.ts:15
+      - src/computations/metrics/utils/lightness.ts:13
+    why: "Both repeat `backdrop == null ? color : composite(color, backdrop)` beside `flattenOnBackdrop`. A new public export for one expression was set aside before (discarded log)."
+    want: One helper owns the optional compositing; whether it is public is a choice for planning.
+    done: Both metrics call the helper.
+    created: 2026-12-16T12:51:40Z
+  - id: BL-93a6b3
+    title: lighten, darken, saturate, desaturate and rotateHue repeat the convert-adjust-convert-back round trip
+    sites:
+      - src/computations/transformations/utils/desaturate.ts:17
+      - src/computations/transformations/utils/lighten.ts:17
+      - src/computations/transformations/utils/darken.ts:14
+      - src/computations/transformations/utils/saturate.ts:17
+      - src/computations/transformations/utils/rotateHue.ts:12
+    why: Each function converts to a polar space, adjusts one channel, and converts back; rotateHue round-trips through `hsl`, not `oklch`.
+    want: One channel-adjustment helper takes the adjusted space and the change.
+    done: The five functions call the helper.
+    created: 2026-12-16T12:51:40Z

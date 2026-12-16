@@ -1,0 +1,11 @@
+purpose: "`@auaust/engrenage` tooling Jaune builds and structures with."
+entries:
+  - id: BL-44023f
+    title: "`engrenage sync --check` accepts `package.json` exports in an order `engrenage tsdown` rewrites"
+    sites:
+      - package.json
+      - AUAUST/lib-js-engrenage#229
+    why: "With engrenage 0.14.1, reversed `exports` pass `sync --check`; the build rewrites them alphabetically. The committed order is alphabetical, so a clean build no longer dirties `package.json`. Closest upstream: canonical order, tsconfig only."
+    want: Sync writes or checks `exports` in the order tsdown emits.
+    done: "`sync --check` fails on `exports` the build would reorder."
+    created: 2026-12-16T12:52:01Z

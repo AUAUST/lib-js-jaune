@@ -1,0 +1,13 @@
+purpose: Input parsing and `ColorInput` narrowing.
+entries:
+  - id: BL-30556a
+    title: isColorInput narrows uppercase names to ColorInput though NamedColor lists lowercase names only
+    sites:
+      - src/parse/utils/isColorInput.ts:4
+      - src/parse/utils/colorType.ts:18
+      - src/parse/types/ColorInputMap.ts:17
+      - src/formats/named/types/NamedColor.ts:8
+    why: Runtime matching follows CSS, where names are ASCII case-insensitive; the type does not.
+    want: "A policy choice for planning: keep case-insensitive matching and state it in the type, or make matching case-sensitive."
+    done: The type and the matcher agree.
+    created: 2026-12-16T12:51:47Z

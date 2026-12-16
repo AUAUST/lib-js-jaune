@@ -1,0 +1,126 @@
+entries:
+  - id: DS-652938
+    subject: type-fest Writable
+    need: writable Color channels
+    reason: toolkit's `Writable` covers it
+    created: 2026-12-16T12:53:45Z
+  - id: DS-b52969
+    subject: instanceof Color in parseColor and type
+    need: detecting Color instances while parsing
+    reason: the structure check rejects the in-domain import cycle
+    created: 2026-12-16T12:53:46Z
+  - id: DS-4f9771
+    subject: CSS hue-rotate filter matrix
+    need: hue rotation
+    reason: clips channels and shifts saturation and lightness; HSL rotation is exact and reversible
+    created: 2026-12-16T12:53:46Z
+  - id: DS-8816d5
+    subject: single reference space storage
+    need: a wide-gamut color model
+    reason: float drift on hex round trips, conversion on every channel read
+    created: 2026-12-16T12:53:46Z
+  - id: DS-e4f43a
+    subject: extended sRGB float storage
+    need: a wide-gamut color model
+    reason: out-of-gamut colors become negative channels, hue operations stay RGB-bound
+    created: 2026-12-16T12:53:46Z
+  - id: DS-9f4e0c
+    subject: chroma-js
+    need: a color math engine
+    reason: sRGB-centred, weak wide-gamut support
+    created: 2026-12-16T12:53:46Z
+  - id: DS-d146f1
+    subject: tinycolor2
+    need: a color math engine
+    reason: 8-bit sRGB, the same limits as before
+    created: 2026-12-16T12:53:46Z
+  - id: DS-7ff7ee
+    subject: culori
+    need: a color math engine
+    reason: allocates an object per conversion, unfit for per-pixel producers
+    created: 2026-12-16T12:53:46Z
+  - id: DS-6d051f
+    subject: colorjs.io
+    need: a color math engine
+    reason: pre-1.0, one large core, allocating conversions
+    created: 2026-12-16T12:53:46Z
+  - id: DS-b33d55
+    subject: space id string with a global registry
+    need: "`Color.space`"
+    reason: a record of an unloaded space fails at conversion; the record carries its `ColorSpace` instead
+    created: 2026-12-16T12:53:46Z
+  - id: DS-b4002d
+    subject: Color class as data holder
+    need: the color record
+    reason: a frozen plain record needs no prototype or brand
+    created: 2026-12-16T12:53:46Z
+  - id: DS-6dea73
+    subject: fixed set of compact color types
+    need: per-pixel output
+    reason: no extension point; the `ColorEncoding` contract with built-ins instead
+    created: 2026-12-16T12:53:46Z
+  - id: DS-296e9a
+    subject: hand-frozen space literals in constants.ts
+    need: built-in color spaces
+    reason: the user ruled spaces are not constants; pure constants cannot call `createSpace` and methods fail readonly-constants
+    created: 2026-12-16T12:53:46Z
+  - id: DS-0c52f4
+    subject: custom spaces.ts role
+    need: built-in color spaces
+    reason: a new jaune-only role where the existing ports and adapters roles fit
+    created: 2026-12-16T12:53:46Z
+  - id: DS-646f99
+    subject: confined constants role
+    need: defaults built from spaces (`mixSpace`, `contrastBackdrop`)
+    reason: needs an upstream engrenage change; the user chose adapters as signature defaults
+    created: 2026-12-16T12:53:46Z
+  - id: DS-b87240
+    subject: custom defaults.ts role
+    need: defaults built from spaces
+    reason: a new jaune-only role; the user chose adapters as signature defaults and private util tables
+    created: 2026-12-16T12:53:46Z
+  - id: DS-e907a7
+    subject: shared no-gamut guard helper
+    need: the `clipCoordsToGamut`/`mapCoordsToGamut` jscpd twin
+    reason: a three-line guard on a shared signature; a helper adds indirection, no gain
+    created: 2026-12-16T12:53:46Z
+  - id: DS-f57e5c
+    subject: createRgbSpace factory
+    need: RGB transfer-loop duplication
+    reason: sRGB's base is srgbLinear without a matrix, so the factory fits four of five spaces; the `transferChannels` util covers all five
+    created: 2026-12-16T12:53:46Z
+  - id: DS-733f22
+    subject: polar conversion kernels
+    need: lch/oklch duplication
+    reason: leaves the chroma channel, hue channel and `isAchromatic` repeated; `createPolarSpace` owns them all
+    created: 2026-12-16T12:53:46Z
+  - id: DS-87b175
+    subject: spread min/max over coords
+    need: shorter `min(...coords)` in hsl, hwb and srgbToHue
+    reason: spread and rest allocate and iterate per call in hot kernels; explicit indices stay
+    created: 2026-12-16T12:53:46Z
+  - id: DS-b631c4
+    subject: shared coords utils domain
+    need: generic min/max/each-channel helpers
+    reason: only two hsl sites; `transferChannels` and `multiplyMatrix` already own their patterns
+    created: 2026-12-16T12:53:46Z
+  - id: DS-2dacec
+    subject: Float64Array coords
+    need: fixed-length typed coordinates
+    reason: cannot be frozen, breaks `readonly` tuple types and literals; plain arrays are already packed doubles
+    created: 2026-12-16T12:53:46Z
+  - id: DS-336b99
+    subject: packed-number coords
+    need: one number per color
+    reason: three float64 do not fit 53 bits; `rgba32Encoding` already covers lossy per-pixel packing
+    created: 2026-12-16T12:53:46Z
+  - id: DS-859573
+    subject: symbol keys on records
+    need: cheaper property access
+    reason: V8 hidden classes make string and symbol keys cost the same; symbols hurt debugging, JSON and spread
+    created: 2026-12-16T12:53:46Z
+  - id: DS-e62404
+    subject: optional-backdrop flatten helper
+    need: one owner for `luminance` and `lightness` compositing
+    reason: a new public metrics export for one expression
+    created: 2026-12-16T12:53:46Z

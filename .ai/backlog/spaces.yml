@@ -1,0 +1,14 @@
+purpose: "Concrete space adapters: rgb family transfer functions."
+entries:
+  - id: BL-d52680
+    title: a98-rgb, prophoto-rgb and rec2020 transfer functions are private while sRGB's are public utils
+    sites:
+      - src/spaces/rgb/adapters/rec2020.ts:17-43
+      - src/spaces/rgb/adapters/a98Rgb.ts:14-18
+      - src/spaces/rgb/adapters/prophotoRgb.ts:17-27
+      - src/spaces/rgb/utils/srgbChannelToLinear.ts:15
+      - src/spaces/rgb/utils/linearChannelToSrgb.ts:15
+    why: Each adapter owns its curve, and sRGB's curves are public; the owner and visibility differ per space.
+    want: All transfer functions share one owner; choosing public utils or private helpers is a choice for planning.
+    done: The adapters import the shared transfer functions with one visibility.
+    created: 2026-12-16T12:51:51Z
