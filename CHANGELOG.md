@@ -1,5 +1,13 @@
 # @auaust/jaune
 
+## 0.1.1
+
+### Patch Changes
+
+- Change the changelog to one line per change, marking each breaking change (f28500638)
+- Change the `@auaust/toolkit` dependency to `^0.10.1` (fda93932f)
+- Change the package's internal structure to the engrenage 0.28 conventions, leaving every export and its behavior unchanged (fda93932f)
+
 ## 0.1.0
 
 ### Minor Changes
