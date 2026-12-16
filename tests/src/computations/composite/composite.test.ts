@@ -5,22 +5,20 @@ import { composite } from "@auaust/jaune/composite";
 import { hsl } from "@auaust/jaune/hsl";
 import { srgb, srgbLinear } from "@auaust/jaune/rgb";
 
+import { expectCoordsClose } from "#tests/helpers/expectCoordsClose.ts";
+
 const red = createColor(srgb, [1, 0, 0]);
 const black = createColor(srgb, [0, 0, 0]);
 const white = createColor(srgb, [1, 1, 1]);
 
-function expectCoords(actual: readonly number[], expected: readonly number[]) {
-  for (const [index, value] of actual.entries()) {
-    expect(value).toBeCloseTo(expected[index] ?? NaN);
-  }
-}
+const tolerance = 5e-3;
 
 describe("composite", () => {
   test("paint a translucent source over an opaque backdrop", () => {
     const halfRed = createColor(srgb, [1, 0, 0], 0.5);
     const result = composite(halfRed, black);
 
-    expectCoords(result.coords, [0.5, 0, 0]);
+    expectCoordsClose(result.coords, [0.5, 0, 0], tolerance);
     expect(result.alpha).toBe(1);
 
     const linear = convert(
@@ -35,7 +33,7 @@ describe("composite", () => {
     const backdrop = createColor(srgb, [0.2, 0.4, 0.6], 0.7);
     const result = composite(createColor(srgb, [1, 0, 0], 0), backdrop);
 
-    expectCoords(result.coords, backdrop.coords);
+    expectCoordsClose(result.coords, backdrop.coords, tolerance);
     expect(result.alpha).toBeCloseTo(0.7);
 
     const empty = composite(
@@ -44,27 +42,34 @@ describe("composite", () => {
     );
 
     expect(empty.alpha).toBe(0);
-    expectCoords(empty.coords, [0, 0, 0]);
+    expectCoordsClose(empty.coords, [0, 0, 0], tolerance);
   });
 
   test("apply separable blend modes", () => {
-    expectCoords(
+    expectCoordsClose(
       composite(white, red, { blend: "multiply" }).coords,
       [1, 0, 0],
+      tolerance,
     );
 
-    expectCoords(composite(black, red, { blend: "screen" }).coords, [1, 0, 0]);
+    expectCoordsClose(
+      composite(black, red, { blend: "screen" }).coords,
+      [1, 0, 0],
+      tolerance,
+    );
 
-    expectCoords(
+    expectCoordsClose(
       composite(red, red, { blend: "difference" }).coords,
       [0, 0, 0],
+      tolerance,
     );
   });
 
   test("clip the luminosity blend into the gamut", () => {
-    expectCoords(
+    expectCoordsClose(
       composite(white, red, { blend: "luminosity" }).coords,
       [1, 1, 1],
+      tolerance,
     );
   });
 
@@ -72,18 +77,20 @@ describe("composite", () => {
     const source = createColor(srgb, [1.5, -0.5, 0]);
     const backdrop = createColor(srgb, [0.2, 0.2, 0.2]);
 
-    expectCoords(
+    expectCoordsClose(
       composite(source, backdrop, { blend: "color" }).coords,
       [0.6107, 0, 0.1527],
+      tolerance,
     );
   });
 
   test("clamp an out-of-range source luminosity before clipping", () => {
     const source = createColor(srgb, [1.5, 1.5, 1.5]);
 
-    expectCoords(
+    expectCoordsClose(
       composite(source, red, { blend: "luminosity" }).coords,
       [1, 1, 1],
+      tolerance,
     );
   });
 

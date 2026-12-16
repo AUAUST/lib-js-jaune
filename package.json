@@ -68,8 +68,7 @@
     "#spaces/oklab/constants": "./src/spaces/oklab/constants.ts",
     "#spaces/rgb/constants": "./src/spaces/rgb/constants.ts",
     "#spaces/xyz/constants": "./src/spaces/xyz/constants.ts",
-    "#tests/*": "./tests/*",
-    "#tooling/*": "./tooling/*"
+    "#tests/*": "./tests/*"
   },
   "exports": {
     ".": "./dist/index.mjs",

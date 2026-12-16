@@ -1,6 +1,5 @@
 ---
 paths:
-  - tooling/**
   - "*.config.ts"
   - .*.ts
 ---
@@ -8,5 +7,5 @@ paths:
 # Project map: tooling
 
 ```
-tooling/  (global roles: constants.ts *.d.ts *.config.ts)
+/
 ```

@@ -36,7 +36,6 @@
     "#spaces/oklab/constants",
     "#spaces/rgb/constants",
     "#spaces/xyz/constants",
-    "#tests/*",
-    "#tooling/*"
+    "#tests/*"
   ]
 }

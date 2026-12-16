@@ -3,36 +3,15 @@ import { apis } from "@auaust/engrenage/eslint/roles";
 import {
   adapters,
   constants,
-  declarations,
-  entry,
-  enums,
-  errors,
-  index,
   operations,
   ports,
   services,
-  testfixtures,
-  testsetup,
   types,
   utils,
 } from "@auaust/engrenage/roles";
 
-const roles = [
-  index(),
-  constants(),
-  declarations(),
-  types(),
-  utils(),
-  errors(),
-  enums(),
-  ports(),
-  adapters(),
-  operations(),
-];
-
 export default defineConfig({
   preset: "library",
-  visibility: "private",
   environments: {
     src: {
       execution: {
@@ -45,11 +24,7 @@ export default defineConfig({
       purpose: "The published library, within the Compass.",
     },
     roles: [
-      index(),
-      entry(),
-      declarations(),
       constants({
-        public: true,
         collected: true,
         subpath: false,
         effects: "confined",
@@ -85,8 +60,10 @@ export default defineConfig({
     structure: {
       purpose: "Behavior tests of the library, run against source and build.",
     },
-    roles: [...roles, testfixtures(), testsetup()],
     mirror: true,
+  },
+  tooling: {
+    dirs: ["."],
   },
   agents: {
     preferred: ["claude"],

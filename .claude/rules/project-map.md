@@ -2,7 +2,6 @@
 paths:
   - src/**
   - tests/**
-  - tooling/**
   - "*.config.ts"
   - .*.ts
 ---
@@ -69,13 +68,13 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 
 | Role | Purpose | Files | Companions | Exports | Level | Imports | Namespaces |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `errors` | Error classes, importable module by module. |  |  | values `named-match`, types `named-match` | pure | public | `src`, `tests`, `tooling` |
-| `enums` | Enumerations, one per module. |  |  | values `named-match`, types `named-match` | pure |  | `src`, `tests`, `tooling` |
-| `factories` | Effectful instance factories implementing `apis/` interfaces, each call returning a new instance whose methods share state; port implementations and tool plugins stay in their roles. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests`, `tooling` |
-| `evaluated` | A module whose evaluation is its behavior. | `*.config.ts` |  |  | effectful |  | `src`, `tooling` |
-| `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests`, `tooling` |
+| `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests` |
+| `declarations` | Ambient type declarations. | `*.d.ts` |  |  |  |  | `src`, `tests` |
+| `errors` | Error classes, importable module by module. |  |  | values `named-match`, types `named-match` | pure | public | `src`, `tests` |
+| `enums` | Enumerations, one per module. |  |  | values `named-match`, types `named-match` | pure |  | `src`, `tests` |
+| `factories` | Effectful instance factories implementing `apis/` interfaces, each call returning a new instance whose methods share state; port implementations and tool plugins stay in their roles. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests` |
 | `entrypoint` | The package entry of a public domain, re-exporting the public subset of its surface. | `entry.ts` |  |  | evaluation confined |  | `src` |
-| `declarations` | Ambient type declarations. | `*.d.ts` |  |  |  |  | `src`, `tests`, `tooling` |
+| `evaluated` | A module whose evaluation is its behavior. | `*.config.ts` |  |  | effectful |  | `src` |
 | `constants` | Deeply read-only constants of the domain. | `constants.ts` |  |  | confined | public, collected | `src` |
 | `types` | Types only, one per module. |  |  | values `none`, types `named-match`, `index` |  | type-only, public, collected | `src` |
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `named` | confined | public, collected | `src` |
@@ -84,15 +83,14 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public, collected | `src` |
 | `adapters` | Implementations of other domains' ports, importable module by module. |  |  | values `named-match`, types `named-match` | confined | public, collected | `src` |
 | `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | confined, stateful |  | `src` |
-| `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful, stateful |  | `tests`, `tooling` |
+| `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | pure | public | `tests` |
+| `types` | Types only, one per module. |  |  | values `none`, types `named-match`, `index` |  | type-only | `tests` |
+| `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `tests` |
+| `adapters` | Implementations of other domains' ports, importable module by module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful | public | `tests` |
+| `operations` | Effectful logic of the domain, each call keeping no state afterwards. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
+| `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful, stateful |  | `tests` |
+| `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
-| `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `tests`, `tooling` |
-| `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | pure | public | `tests`, `tooling` |
-| `types` | Types only, one per module. |  |  | values `none`, types `named-match`, `index` |  | type-only | `tests`, `tooling` |
-| `utils` | Confined functions, one per module. |  |  | values `named-match`, types `named` | confined |  | `tests`, `tooling` |
-| `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `tests`, `tooling` |
-| `adapters` | Implementations of other domains' ports, importable module by module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful | public | `tests`, `tooling` |
-| `operations` | Effectful logic of the domain, each call keeping no state afterwards. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests`, `tooling` |
-| `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testsetup` | Test runner setup file. | `setup.ts` |  |  | effectful, stateful |  | `tests` |
+| `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `tests`, `tooling` |
