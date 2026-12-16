@@ -6,6 +6,6 @@ paths:
 # Project map: tests
 
 ```
-tests/  (global roles: helpers constants.ts *.d.ts setup.ts)
+tests/  Behavior tests of the library, run against source and build.  (global roles: helpers constants.ts *.d.ts setup.ts)
 └─ src/  mirrors src
 ```

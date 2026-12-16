@@ -40,6 +40,9 @@ export default defineConfig({
     },
   },
   src: {
+    structure: {
+      purpose: "The published library, within the Compass.",
+    },
     roles: [
       index(),
       entry(),
@@ -71,17 +74,15 @@ export default defineConfig({
     ],
   },
   tests: {
+    structure: {
+      purpose: "Behavior tests of the library, run against source and build.",
+    },
     roles: [...roles, testfixtures(), testsetup()],
     mirror: true,
-  },
-  scripts: {
-    roles,
-  },
-  tooling: {
-    roles,
   },
   agents: {
     preferred: ["claude"],
     attribution: false,
+    compass: "jaune provides the generic computation and handling a color needs as a raw value, in the forms its runtime environments express colors in, so that code using colors for any purpose can rely on it for their color side.",
   },
 });

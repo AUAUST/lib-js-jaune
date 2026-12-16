@@ -8,5 +8,5 @@ paths:
 # Project map: tooling
 
 ```
-tooling/  (global roles: *.config.ts constants.ts *.d.ts)
+tooling/  (global roles: constants.ts *.d.ts *.config.ts)
 ```

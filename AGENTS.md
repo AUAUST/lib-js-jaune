@@ -8,7 +8,7 @@ Apply throughout the repository. Follow these rules in changed code; preserve un
 
 The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member the work touches; a `purpose` hard to state or overlapping another reveals a design problem. Pause on work outside its Compass, judging each part of work across members by its own; record a Compass or `purpose` the user confirms where its owner states it. Loosen the ties of a member marked `[debt: …]` to other members wherever your change touches them, and never take it as precedent.
 
-The project states no Compass yet. In the main session, before acting on the first request, draft with the user a paragraph stating what the project does, set it as `agents.compass` in the engrenage config, then run `pnpm engrenage sync`.
+jaune provides the generic computation and handling a color needs as a raw value, in the forms its runtime environments express colors in, so that code using colors for any purpose can rely on it for their color side.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->
 
@@ -160,6 +160,8 @@ A dispatch brief always carries a `Thoroughness:` line; it, and any later caller
 
 - **Everything listed is inside your task or a check failure your changes caused, with its change decided.** Finish that list only.
 - **Otherwise, or on work off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress report.
+
+Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`, or the copy your skill names.
 
 ### Prior art and formats
 

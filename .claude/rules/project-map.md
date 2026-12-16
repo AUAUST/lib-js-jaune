@@ -29,8 +29,8 @@ Trees: `name*` public domain, `{…}` sub-domains, `#alias/…` import alias, `[
 
 | Namespace | Purpose |
 | --- | --- |
-| `src` |  |
-| `tests` |  |
+| `src` | The published library, within the Compass. |
+| `tests` | Behavior tests of the library, run against source and build. |
 | `tooling` |  |
 
 The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable.ts` may import a root index or entry file of `src`, `tooling`. `tooling` import `src` only through a domain's `index.ts`, `entry.ts` and public roles.
