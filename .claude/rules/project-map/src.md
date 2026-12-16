@@ -6,7 +6,7 @@ paths:
 # Project map: src
 
 ```
-src/  space < spaces < color < gamut < formats < computations < parse  (global roles: *.d.ts constants.ts)
+src/  space < spaces < color < gamut < formats < computations < parse  (global roles: *.config.ts *.d.ts constants.ts)
 ├─ color*  The color record, the color encoding contract and record conversion.
 ├─ computations/  #computations/…  Operations over color records: measures, derived colors, mixing and randomness.
 │  ├─ composite*  Compositing and blending colors over a backdrop.
